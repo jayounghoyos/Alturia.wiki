@@ -3,15 +3,15 @@
 ## 1.1 Descripción del problema y su solución software
 **Problema:** En el centro de capacitación, la validación de vigencia de certificados, el agendamiento de citas y la resolución de dudas frecuentes se realizan de forma manual. Esto genera tiempos de espera prolongados, sobrecarga al personal administrativo y dificulta a empleadores y contratistas verificar rápidamente si un trabajador es apto para laborar.
 
-**Solución:** Desarrollo de un chatbot inteligente y automatizado, integrado con la base de datos institucional, que permite a los usuarios consultar vigencias por número de cédula, agendar citas en tiempo real y resolver preguntas frecuentes, operando 24/7 y escalando a un humano solo cuando es estrictamente necesario.
+**Solución:** Desarrollo de un chatbot inteligente y automatizado, integrado con la base de datos institucional, que permite a los usuarios consultar vigencias por número de cédula y resolver preguntas frecuentes, operando 24/7 y escalando a un humano solo cuando es estrictamente necesario.
 
 ## 1.2 Personas y roles del proyecto
 | Foto | Nombre | Correo Institucional | Rol |
 | :---: | :--- | :--- | :--- |
-| 📸 | Sebastian Andres Medina Cabezas | samedinac@eafit.edu.co | Backend developer|
-| 📸 | Juan Andréss Young Hoyos | [correo]@eafit.edu.co | [Rol] |
+| 📸 | Sebastian Andres Medina Cabezas | samedinac@eafit.edu.co | Backend developer |
+| <img width="80" height="80" alt="image" src="https://github.com/user-attachments/assets/fbbad462-d5d3-4f27-b617-5e01bc1eb358" style="border-radius:50%;"> | Juan Andrés Young Hoyos | jayoungh@eafit.edu.co | Full-Stack Developer |
 | 📸 | Daniel Urbano Viana Polo | [correo]@eafit.edu.co | [Rol] |
-| 📸 | Diego Mesa| [correo]@eafit.edu.co | [Rol] |
+| 📸 | Diego Mesa | [correo]@eafit.edu.co | [Rol] |
 
 ## 1.3 Público objetivo y contexto
 * **Trabajadores:** Personas que interactúan con el bot para consultar el estado de su certificado y agendar cursos de reentrenamiento.
