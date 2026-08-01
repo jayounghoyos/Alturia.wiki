@@ -19,8 +19,27 @@
 * **Personal Administrativo (Asis Altura):** Usuarios que reciben los casos escalados y administran la base de datos centralizada.
 * **Sistemas que interactúan:** El chatbot (frontend web), el backend de procesamiento de lenguaje/lógica, y la base de datos SQL/NoSQL que almacena las vigencias.
 
-> **Diagrama de Contexto:** *(Inserta aquí la imagen de tu diagrama de contexto)*
-> `![Diagrama de Contexto](./images/contexto.png)`
+> **Diagrama de Contexto:**
+> ```mermaid
+> graph TD
+>     T[Trabajador<br/>Consulta y agenda citas]
+>     E[Empleador / Contratista<br/>Valida certificados]
+>     P[Personal administrativo<br/>Atiende casos escalados]
+>     D[(Base de datos institucional<br/>Certificados y citas)]
+>     C{{Chatbot Asis Altura<br/>Web 24/7}}
+>
+>     T -->|Consulta vigencia / agenda| C
+>     E -->|Valida certificado por cédula| C
+>     C -->|Escala conversación| P
+>     C -->|Consulta / actualiza datos| D
+>     D -->|Retorna estado y fecha| C
+>
+>     style C fill:#7F77DD,stroke:#3C3489,color:#fff
+>     style T fill:#378ADD,stroke:#185FA5,color:#fff
+>     style E fill:#378ADD,stroke:#185FA5,color:#fff
+>     style P fill:#1D9E75,stroke:#0F6E56,color:#fff
+>     style D fill:#888780,stroke:#5F5E5A,color:#fff
+> ```
 
 ## 1.4 Descripción del proceso de interacción
 1. **El usuario (Trabajador/Empleador)** ingresa a la web de Asis Altura y abre el widget del chatbot.
@@ -142,3 +161,8 @@ En esta sección se presentan los diseños de las interfaces con las que interac
   - Simular el ingreso de una cédula válida.
   - Iniciar el proceso de agendamiento.
 * **Resultados y Aceptación:** [Indicar el feedback recibido: "El cliente aprobó la paleta de colores y el flujo, solicitó que el botón de agendar sea más visible..."].
+
+
+## Bibliografía 
+
+https://es.venngage.com/blog/diagrama-de-contexto/
