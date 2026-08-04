@@ -10,8 +10,8 @@
 | :---: | :--- | :--- | :--- |
 | 📸 | Sebastian Andres Medina Cabezas | samedinac@eafit.edu.co | Backend developer |
 | <img width="80" height="80" alt="image" src="https://github.com/user-attachments/assets/fbbad462-d5d3-4f27-b617-5e01bc1eb358" style="border-radius:50%;"> | Juan Andrés Young Hoyos | jayoungh@eafit.edu.co | Full-Stack Developer |
-| 📸 | Daniel Urbano Viana Polo | [correo]@eafit.edu.co | [Rol] |
-| 📸 | Diego Mesa | [correo]@eafit.edu.co | [Rol] |
+| 📸 | Daniel Urbano Viana Polo | duvianap@eafit.edu.co | Tester |
+| 📸 | Diego Mesa | dmesao1@eafit.edu.co | Front-end/software architect |
 
 ## 1.3 Público objetivo y contexto
 * **Trabajadores:** Personas que interactúan con el bot para consultar el estado de su certificado y agendar cursos de reentrenamiento.
