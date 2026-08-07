@@ -3,7 +3,7 @@
 ## 1.1 Descripción del problema y su solución software
 **Problema:** En el centro de capacitación, la validación de vigencia de certificados, el agendamiento de citas y la resolución de dudas frecuentes se realizan de forma manual. Esto genera tiempos de espera prolongados, sobrecarga al personal administrativo y dificulta a empleadores y contratistas verificar rápidamente si un trabajador es apto para laborar.
 
-**Solución:** Desarrollo de un chatbot inteligente y automatizado, integrado con la base de datos institucional, que permite a los usuarios consultar vigencias por número de cédula y resolver preguntas frecuentes, operando 24/7 y escalando a un humano solo cuando es estrictamente necesario.
+**Solución:** Desarrollo de un chatbot inteligente y automatizado, integrado con la base de datos de Asis Alturas S.A.S, que permite a los usuarios consultar vigencias por número de cédula y resolver preguntas frecuentes, operando 24/7 y escalando a un humano solo cuando es estrictamente necesario.
 
 ## 1.2 Personas y roles del proyecto
 | Foto | Nombre | Correo Institucional | Rol |
@@ -45,7 +45,7 @@
 1. **El usuario (Trabajador/Empleador)** ingresa a la web de Asis Altura y abre el widget del chatbot.
 2. **El sistema** despliega un menú de opciones (Validar Certificado, Agendar Cita, FAQ, Hablar con asesor).
 3. Si selecciona **Validar Certificado**, el bot solicita la cédula. El sistema consulta la base de datos y retorna la fecha de vigencia.
-4. Si la consulta es compleja, **el sistema** transfiere el chat al **Personal Administrativo**.
+4. Si la consulta es compleja, el sistema transfiere el chat al **Personal Administrativo**.
 
 ## 1.5 Glosario de términos
 * **Trabajo en alturas:** Toda labor que se realiza a más de 1.50 metros sobre un nivel inferior.
@@ -65,8 +65,8 @@ A partir del análisis de las necesidades del centro de alturas, se extraen los 
 ### Documentación del proceso de Elicitación
 * **Técnica usada:** Entrevistas no estructuradas y análisis de requerimientos en audio suministrado por el cliente.
 * **Participantes:** Equipo de desarrollo y representante de Asis Altura.
-* **Fecha:** [Ingresa la fecha de la reunión].
-* **Evidencias:** [Enlace a transcripción del audio o minutas de la reunión].
+* **Fecha:** [Miercoles 5 de Agosto].
+* **Evidencias:**  [Evidencia de reunion](https://youtu.be/s8L_MJu3xoU)  .
 
 ## 2.2 Análisis de la competencia
 
@@ -79,22 +79,14 @@ A partir del análisis de las necesidades del centro de alturas, se extraen los 
 
 # Sección 3: User Story Mapping y Backlog del Producto
 
-## 3.1 Story Mapping
-El diseño visual de nuestras historias de usuario, priorizadas por el viaje del usuario (Descubrimiento -> Consulta -> Agendamiento -> Soporte).
-
-> **Enlace al Story Mapping:** [Link a Miro / Canva]
-> *(Inserta imagen del tablero aquí)*
-
-## 3.2 Backlog del Producto
-El backlog completo (mínimo 20 historias agrupadas en épicas) está alojado en nuestra herramienta de gestión.
-
-> **Enlace al Tablero de Gestión (Jira/Trello/GitHub Projects):** [Link al Backlog]
+## 3.1 Story/backlog del producto 
+Historias de usuario, priorizadas por el viaje del usuario (Descubrimiento -> Consulta -> Agendamiento -> Soporte).
 
 ## 3.3 Sprint 1 Planning
-Historias de usuario comprometidas para la primera iteración (Fase de configuración y validación pública).
+Historias de usuario comprometidas para la primera iteración (además de compromiso para que todo lo demás sea en inglés y dejar de usar el español para mejor estandarización del repo y documentos).
 
-### HU-01: Consulta pública de certificados
-* **Descripción:** Como contratista, quiero ingresar una cédula en el bot para verificar si un trabajador tiene su certificado de alturas vigente.
+### HU-01: Revisión de los dos tipos de vencimiento
+* **Descripción:** Como contratista, quiero ingresar una cédula en el bot para verificar si un trabajador tiene su certificado de alturas vigente y que pueda darme y diferenciar los dos tipos de vencimiento de mis certificados.
 * **Tareas:** 
   - [ ] Diseñar el modelo de datos para certificados.
   - [ ] Crear endpoint de consulta por cédula.
@@ -103,7 +95,26 @@ Historias de usuario comprometidas para la primera iteración (Fase de configura
 * **Estimación de esfuerzo:** 5 Story Points.
 * **Responsable:** Sebastian Medina.
 
-*(Añade aquí las demás historias del Sprint 1, como la configuración del repositorio, despliegue del widget básico, etc.)*
+### HU-02: Lectura/scaneo del QR del ceritificado 
+* **Descripción:** Como usuario, quiero poder leer/scanear el QR que tienen los ceritificados para verificar si ese certificado sigue vijentte (va de la mano con HU-01 para los tipos de vencimiento).
+* **Tareas:** 
+  - [ ] Diseñar la lectura y estructura de los datos .
+  - [ ] Crear endpoint de consulta por estructura de lectura del Qr.
+  - [ ] Implementar el flujo de validación del QR.
+* **Criterios de Aceptación:** El bot debe dar la opcion de scaneo del QR, si existe dar la posibilidad y usar la camara(por el momento solo usar la camara o de ser más sencillo que suba l imagen) en caso de poder hacer y si no dar un error de no poder acceder a esta funcion de que intente de otra manera o con la cedula.
+* **Estimación de esfuerzo:** 5 Story Points.
+* **Responsable:** Juan Andrés Young Hoyos.
+
+### HU-03: Descargar certificados 
+* **Descripción:** Como usuario, quiero poder descargar el certificado (el descargar solo es unica y exclusivamente descargar el certificado)
+* **Tareas:** 
+  - [ ] Diseñar sistema de descarga.
+  - [ ] Crear endpoint de consulta que le sirva a la descarga(PDF probablemente).
+  - [ ] Implementar el flujo de validacion del PDF(que solo sean los datos exactos que tenemos sin cambio alguno).
+* **Criterios de Aceptación:** El bot debe dar la opcion de descargar el certificado y debe ser exacto a la información de la base de datos sin alteracion/modificación alguna. 
+* **Estimación de esfuerzo:** 5 Story Points.
+* **Responsable:** Juan Andrés Young Hoyos.
+
 
 
 #  Diseño de la Arquitectura
@@ -123,44 +134,22 @@ Principales entidades del sistema:
 2. **Certificado:** Tiene fecha de emisión, vigencia, tipo de curso (avanzado, reentrenamiento) y estado.
 3. **Cita/Agendamiento:** Relaciona un usuario con un curso y una fecha disponible.
 
-> **Diagrama de Entidad Relación / Clases:**
-> *(Inserta aquí tu diagrama de base de datos o clases)*
 
 ## 4.4 Descripción de los componentes
 * **Frontend (Widget del Chatbot):** Interfaz gráfica desarrollada en [React/HTML-JS] donde el usuario interactúa.
 * **Motor NLP / Controlador de flujos:** Componente que procesa las intenciones del usuario (ej. [Node.js / Python / Dialogflow]).
 * **Backend API:** Expone los endpoints de consulta de vigencia y agendamiento.
-* **Base de Datos:** Almacena la información transaccional (ej. [PostgreSQL / MongoDB]).
+* **Base de Datos:** Todavía en revisión e investigacion con el cliente para que sea más a corde a lo que tienen ellos y ser lo más fiel y cercano posible.
 
 ## 4.5 Diagrama de componentes del sistema
-> **Diagrama de Arquitectura:**
-> *(Inserta el diagrama de componentes o arquitectura en la nube aquí)*
 
-**Justificación:** Se propone una arquitectura cliente-servidor basada en microservicios o monolito modular (según su elección), garantizando que el chatbot frontend esté desacoplado de la base de datos, lo que permite escalabilidad futura si se decide integrar canales móviles.
+Se propone una arquitectura cliente-servidor basada en microservicios, garantizando que el chatbot frontend esté desacoplado de la base de datos, lo que permite escalabilidad futura si se decide integrar canales móviles.
 
 # Diseño de Interfaces (Mockups)
 
-## 5.1 Prototipo Dinámico
-En esta sección se presentan los diseños de las interfaces con las que interactuará el usuario final, enfocadas en la ventana de chat y su adaptación a dispositivos móviles y escritorio.
+<img width="15000" height="3553" alt="Alturia-Mockups-Completo" src="https://github.com/user-attachments/assets/b7d3feeb-8279-4492-a683-1752fb791972" />
 
-> **Enlace al Prototipo Interactivo (Figma/Adobe XD):** [Link a Figma]
-
-### Vistas Principales:
-1. **Vista de Bienvenida:** Menú de opciones (Validar, Agendar, FAQ).
-2. **Flujo de Consulta:** Input de cédula y tarjeta de respuesta con la vigencia.
-3. **Flujo de Agendamiento:** Selección de fecha (Date picker dentro del chat) y confirmación.
-4. **Vista del Asesor:** Panel (Dashboard) administrativo donde el empleado de Asis Altura ve los chats escalados.
-
-*(Inserta imágenes representativas de las pantallas aquí)*
-
-## 5.2 Prueba de prototipo
-* **Fecha de la sesión de prueba:** [Ingresa la fecha]
-* **Participantes:** [Nombre del cliente/profesor] y equipo de desarrollo.
-* **Casos de prueba iniciales:**
-  - Navegar por el menú principal.
-  - Simular el ingreso de una cédula válida.
-  - Iniciar el proceso de agendamiento.
-* **Resultados y Aceptación:** [Indicar el feedback recibido: "El cliente aprobó la paleta de colores y el flujo, solicitó que el botón de agendar sea más visible..."].
+### 
 
 
 ## Bibliografía 
