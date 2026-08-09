@@ -82,6 +82,8 @@ A partir del análisis de las necesidades del centro de alturas, se extraen los 
 ## 3.1 Story/backlog del producto 
 Historias de usuario, priorizadas por el viaje del usuario (Descubrimiento -> Consulta -> Agendamiento -> Soporte).
 
+Kanban: https://github.com/users/Sebaxdenc/projects/4
+
 ## 3.3 Sprint 1 Planning
 Historias de usuario comprometidas para la primera iteración (además de compromiso para que todo lo demás sea en inglés y dejar de usar el español para mejor estandarización del repo y documentos).
 
