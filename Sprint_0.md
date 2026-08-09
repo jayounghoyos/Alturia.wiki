@@ -84,6 +84,9 @@ Historias de usuario, priorizadas por el viaje del usuario (Descubrimiento -> Co
 
 Kanban: https://github.com/users/Sebaxdenc/projects/4
 
+<img width="2880" height="2814" alt="story-mapping-asis-altura" src="https://github.com/user-attachments/assets/af9297ee-cd6d-4398-96d2-7666153be81b" />
+
+
 ## 3.3 Sprint 1 Planning
 Historias de usuario comprometidas para la primera iteración (además de compromiso para que todo lo demás sea en inglés y dejar de usar el español para mejor estandarización del repo y documentos).
 
