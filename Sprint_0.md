@@ -8,7 +8,8 @@
 ## 1.2 Personas y roles del proyecto
 | Foto | Nombre | Correo Institucional | Rol |
 | :---: | :--- | :--- | :--- |
-| 📸 | Sebastian Andres Medina Cabezas | samedinac@eafit.edu.co | Backend developer |
+| <img width="80" height="80" alt="image" src="https://github.com/user-attachments/assets/897d0239-965d-4337-96d1-f1e250566265" />
+| Sebastian Andres Medina Cabezas | samedinac@eafit.edu.co | Backend developer |
 | <img width="80" height="80" alt="image" src="https://github.com/user-attachments/assets/fbbad462-d5d3-4f27-b617-5e01bc1eb358" style="border-radius:50%;"> | Juan Andrés Young Hoyos | jayoungh@eafit.edu.co | Full-Stack Developer |
 | 📸 | Daniel Urbano Viana Polo | duvianap@eafit.edu.co | Tester |
 | 📸 | Diego Mesa | dmesao1@eafit.edu.co | Front-end/software architect |
