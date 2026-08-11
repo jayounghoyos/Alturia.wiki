@@ -282,27 +282,27 @@ flowchart TB
 
 | Solicitud | Válido | Vencido |
 |-----------|--------|---------|
-| <img width="420" height="1000" alt="A1-solicitud-cedula" src="https://github.com/user-attachments/assets/89c17c95-9cb7-4a18-96b0-a7c69ae029c7" /> | <img width="420" height="970" alt="A2-certificado-vigente" src="https://github.com/user-attachments/assets/a7adf8f5-4c62-4cea-9544-92f0e9eccb87" /> | <img width="420" height="970" alt="A3-certificado-vencido" src="https://github.com/user-attachments/assets/a20a84f3-65bf-4a4b-bf8f-41d44164e2f9" /> |
+| <img width="420" height="628" alt="A1-solicitud-cedula" src="https://github.com/user-attachments/assets/89c17c95-9cb7-4a18-96b0-a7c69ae029c7" /> | <img width="420" height="628" alt="A2-certificado-vigente" src="https://github.com/user-attachments/assets/a7adf8f5-4c62-4cea-9544-92f0e9eccb87" /> | <img width="420" height="628" alt="A3-certificado-vencido" src="https://github.com/user-attachments/assets/a20a84f3-65bf-4a4b-bf8f-41d44164e2f9" /> |
 
 | No Encontrado |
 |---|
-| <img width="420" height="970" alt="A4-documento-no-encontrado" src="https://github.com/user-attachments/assets/bc142a08-da2c-4d62-8eae-5e79a1c1811a" /> |
+| <img width="420" height="628" alt="A4-documento-no-encontrado" src="https://github.com/user-attachments/assets/bc142a08-da2c-4d62-8eae-5e79a1c1811a" /> |
 
 ## Flujo B: Agendamiento de Cita
 
 | Selección | Contacto |
 |-----------|----------|
-| <img width="420" height="970" alt="B1-seleccion-de-curso" src="https://github.com/user-attachments/assets/9b14e1f3-ae45-4732-ba06-1cea23555969" /> | <img width="420" height="970" alt="B3-datos-de-contacto" src="https://github.com/user-attachments/assets/7167312e-cfda-41df-b8ff-79e88ce9ec26" /> |
+| <img width="420" height="628" alt="B1-seleccion-de-curso" src="https://github.com/user-attachments/assets/9b14e1f3-ae45-4732-ba06-1cea23555969" /> | <img width="420" height="628" alt="B3-datos-de-contacto" src="https://github.com/user-attachments/assets/7167312e-cfda-41df-b8ff-79e88ce9ec26" /> |
 
 | Confirmación |
 |---|
-| <img width="420" height="970" alt="B4-confirmacion" src="https://github.com/user-attachments/assets/6f8cbb69-fbdc-4799-aa96-89bbdf676fbe" /> |
+| <img width="420" height="628" alt="B4-confirmacion" src="https://github.com/user-attachments/assets/6f8cbb69-fbdc-4799-aa96-89bbdf676fbe" /> |
 
 ## Menú y Consultas
 
 | Menú Principal | Preguntas Frecuentes | Escalamiento |
 |---|---|---|
-| <img width="420" height="1090" alt="03-menu-principal" src="https://github.com/user-attachments/assets/4baa5008-896a-4401-a544-38cae32fd5e0" /> | <img width="420" height="970" alt="C1-preguntas-frecuentes" src="https://github.com/user-attachments/assets/d159e257-b6fb-431a-9b5a-bfd6b9078171" /> | <img width="420" height="970" alt="D1-escalamiento-asesor" src="https://github.com/user-attachments/assets/8bb961c3-2467-4b19-ab56-7d0609518393" /> |
+| <img width="420" height="628" alt="03-menu-principal" src="https://github.com/user-attachments/assets/4baa5008-896a-4401-a544-38cae32fd5e0" /> | <img width="420" height="628" alt="C1-preguntas-frecuentes" src="https://github.com/user-attachments/assets/d159e257-b6fb-431a-9b5a-bfd6b9078171" /> | <img width="420" height="628" alt="D1-escalamiento-asesor" src="https://github.com/user-attachments/assets/8bb961c3-2467-4b19-ab56-7d0609518393" /> |
 
 
 ### 
