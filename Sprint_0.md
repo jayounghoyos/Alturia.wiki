@@ -125,30 +125,158 @@ Historias de usuario comprometidas para la primera iteración (además de compro
 #  Diseño de la Arquitectura
 
 ## 4.1 Alcance del MVP
-El Producto Mínimo Viable (MVP) abarcará el despliegue del chatbot como un widget en entorno web, conectado a una base de datos propia que contendrá información simulada (o real) de usuarios y vigencias. No incluirá, en esta fase inicial, integraciones complejas con pasarelas de pago o despliegue en WhatsApp API, enfocándose estrictamente en consulta, agendamiento y handoff.
+El Producto Mínimo Viable (MVP) abarca el despliegue del chatbot como un widget embebido en la web de Asis Altura (asisaltura.com), cubriendo las 14 pantallas ya prototipadas: consulta de vigencia por cédula (con sus 4 estados), agendamiento de curso, preguntas frecuentes y escalamiento a un asesor humano. Se conecta a una base de datos propia con información de trabajadores, certificados y cursos (inicialmente simulada, migrable a los datos reales de Asis Altura).
+
+**Explícitamente fuera de alcance en esta fase:**
+* Pasarela de pagos.
+* Canal de WhatsApp (la arquitectura se diseña desacoplada para no bloquear esta integración a futuro — ver 4.5).
+* Panel administrativo completo (el MVP solo genera el *ticket* de escalamiento; la gestión del ticket queda para un sprint posterior).
+* Lectura de QR y descarga de certificados en PDF (HU-02 y HU-03) quedan modeladas en el dominio (4.3) pero su implementación se prioriza después del Sprint 1.
 
 ## 4.2 Dimensiones del sistema y Requisitos no funcionales
-* **Usuarios concurrentes esperados:** 50 - 100 usuarios diarios (Empleadores y trabajadores).
-* **Tiempos de respuesta:** < 2 segundos para consultas de base de datos (vigencias).
-* **Seguridad:** Los datos sensibles de los trabajadores (historial médico o notas) no serán expuestos; la validación por cédula solo arrojará un estado binario (Vigente/Vencido) y fecha de expiración.
-* **Disponibilidad:** 99.9% de Uptime esperado para el servicio de consulta.
+
+**Carga y rendimiento**
+* **Usuarios concurrentes esperados:** 50–100 usuarios/día (trabajadores y empleadores), con picos en horario laboral (7–9 a.m. y 4–6 p.m.).
+* **Concurrencia pico estimada:** ~10–15 sesiones de chat simultáneas.
+* **Throughput:** < 5 solicitudes/segundo en el pico — carga baja, no requiere balanceo de carga en el MVP; el diseño stateless de la API (4.4) permite escalar horizontalmente si el volumen crece.
+* **Tiempo de respuesta:** < 2 segundos para consultas de vigencia (lectura indexada por cédula); < 1 segundo para la navegación del menú (no depende de BD).
+
+**Seguridad**
+* Los datos sensibles del trabajador (notas internas) nunca se exponen por el chat; la consulta por cédula solo retorna estado binario (Vigente/Vencido) y fecha de vencimiento.
+* Cédula y demás datos viajan por HTTPS; no se almacena información de contacto sin el consentimiento explícito capturado en el flujo de agendamiento (Ley 1581 de 2012, tratamiento de datos personales).
+* Rate limiting por IP/sesión en el endpoint de consulta para mitigar scraping masivo de cédulas.
+
+**Disponibilidad**
+* 99.9% de uptime esperado para el servicio de consulta (chatbot disponible 24/7; el handoff a un asesor humano respeta el horario laboral de Asis Altura).
+
+**Mantenibilidad y escalabilidad**
+* Frontend y backend desacoplados por una API REST versionada, de modo que un futuro canal (WhatsApp Business API, app móvil) pueda reutilizar el mismo backend sin tocar la lógica de negocio.
 
 ## 4.3 Modelado del dominio
-Principales entidades del sistema:
-1. **Usuario/Trabajador:** Posee datos personales y está vinculado a certificados.
-2. **Certificado:** Tiene fecha de emisión, vigencia, tipo de curso (avanzado, reentrenamiento) y estado.
-3. **Cita/Agendamiento:** Relaciona un usuario con un curso y una fecha disponible.
 
+Principales entidades del sistema:
+
+1. **Trabajador:** Persona identificada por cédula; puede tener uno o más certificados y citas asociadas.
+2. **Certificado:** Documento con fecha de emisión, fecha de vencimiento y estado (Vigente/Vencido). Vinculado a un curso.
+3. **Curso:** Programa de formación (avanzado o reentrenamiento) que Asis Altura ofrece.
+4. **SesiónDeCurso:** Fecha, hora, sede y cupos disponibles de una convocatoria concreta de un curso — es lo que el usuario agenda.
+5. **Cita:** Relaciona a un trabajador con una sesión de curso; tiene un código de reserva y un estado (Confirmada/Cancelada).
+6. **Escalamiento:** Ticket generado cuando el bot transfiere la conversación a un asesor; conserva el historial de la conversación y el motivo.
+
+**Diagrama entidad-relación:**
+
+```mermaid
+erDiagram
+    TRABAJADOR ||--o{ CERTIFICADO : posee
+    TRABAJADOR ||--o{ CITA : agenda
+    TRABAJADOR ||--o{ ESCALAMIENTO : genera
+    CURSO ||--o{ CERTIFICADO : acredita
+    CURSO ||--o{ SESION_CURSO : ofrece
+    SESION_CURSO ||--o{ CITA : "es reservada en"
+
+    TRABAJADOR {
+        uuid id PK
+        string cedula UK
+        string nombre
+        string telefono
+    }
+    CERTIFICADO {
+        uuid id PK
+        uuid trabajador_id FK
+        uuid curso_id FK
+        string tipo_vencimiento "curso | examen_medico"
+        date fecha_emision
+        date fecha_vencimiento
+        string estado "vigente | vencido"
+    }
+    CURSO {
+        uuid id PK
+        string nombre
+        string tipo "avanzado | reentrenamiento"
+    }
+    SESION_CURSO {
+        uuid id PK
+        uuid curso_id FK
+        date fecha
+        time hora
+        int cupos_disponibles
+        string sede
+    }
+    CITA {
+        uuid id PK
+        uuid trabajador_id FK
+        uuid sesion_id FK
+        string codigo_reserva UK
+        string estado "confirmada | cancelada"
+    }
+    ESCALAMIENTO {
+        uuid id PK
+        uuid trabajador_id FK
+        string motivo
+        json historial_conversacion
+        string estado "abierto | cerrado"
+    }
+```
 
 ## 4.4 Descripción de los componentes
-* **Frontend (Widget del Chatbot):** Interfaz gráfica desarrollada en [React/HTML-JS] donde el usuario interactúa.
-* **Motor NLP / Controlador de flujos:** Componente que procesa las intenciones del usuario (ej. [Node.js / Python / Dialogflow]).
-* **Backend API:** Expone los endpoints de consulta de vigencia y agendamiento.
-* **Base de Datos:** Todavía en revisión e investigacion con el cliente para que sea más a corde a lo que tienen ellos y ser lo más fiel y cercano posible.
+
+| Componente | Tecnología propuesta | Responsabilidad |
+| :--- | :--- | :--- |
+| **Widget de chat** | React + TypeScript, empaquetado como script embebible | Interfaz de conversación; renderiza menú, formularios y respuestas del bot; se embebe en `asisaltura.com`. |
+| **API REST** | Node.js + Express + TypeScript | Expone los endpoints de consulta de vigencia, cursos, disponibilidad, citas y escalamientos. Se elige Node/Express para compartir lenguaje (TS) con el frontend, reduciendo la curva de aprendizaje del equipo. |
+| **Controlador de flujos** | Máquina de estados dentro del backend | Maneja las rutas deterministas del menú (validar certificado, agendar, escalar) sin necesidad de NLP — el flujo es fijo y ya está definido en los mockups. |
+| **Módulo de FAQ** | Claude API (modelo económico tipo Haiku) sobre una base de preguntas frecuentes curada | Responde preguntas en texto libre; si la confianza de la respuesta es baja, la conversación se enruta al Controlador de flujos para escalar (D1), tal como documenta el mapa de flujo del `.pen`. |
+| **Base de datos** | PostgreSQL | Relacional porque el dominio (4.3) tiene relaciones 1-N claras y el agendamiento necesita transacciones ACID para evitar doble-reserva de cupos — un requisito que una base documental no garantiza igual de simple. |
+| **Almacenamiento de archivos** | Object storage (ej. Supabase Storage / S3-compatible) | Guarda evidencias de QR y los PDF de certificados para las HU-02/HU-03, fuera del alcance del Sprint 1 pero ya contemplado en el diseño. |
+| **Bandeja de escalamiento** | Notificación al Personal Administrativo (canal a definir: correo, Slack, o panel propio) | Recibe el ticket de `Escalamiento` con el historial de la conversación. |
+
+> **Nota:** se recomienda un proveedor gestionado tipo Supabase para PostgreSQL + Storage, ya que cubre ambas necesidades (BD relacional y archivos) con una sola pieza de infraestructura — razonable para el tamaño del equipo (4 personas) y la carga esperada (4.2). Esta elección de proveedor queda abierta a validación con Asis Altura si ya cuentan con infraestructura propia.
 
 ## 4.5 Diagrama de componentes del sistema
 
-Se propone una arquitectura cliente-servidor basada en microservicios, garantizando que el chatbot frontend esté desacoplado de la base de datos, lo que permite escalabilidad futura si se decide integrar canales móviles.
+```mermaid
+flowchart TB
+    subgraph Cliente["Cliente"]
+        W["Widget de Chat<br/>React + TypeScript"]
+    end
+
+    subgraph Backend["Backend · Node.js + Express + TS"]
+        API["API REST"]
+        FC["Controlador de Flujos<br/>(máquina de estados)"]
+        FAQ["Módulo FAQ<br/>(Claude API)"]
+    end
+
+    subgraph Datos["Datos"]
+        DB[(PostgreSQL)]
+        ST[("Storage<br/>PDFs / QR")]
+    end
+
+    ADMIN["Personal Administrativo<br/>(bandeja de escalamiento)"]
+
+    W <-->|HTTPS / JSON| API
+    API --> FC
+    FC -->|intención de menú| DB
+    FC -->|texto libre / baja confianza| FAQ
+    FAQ -->|respuesta o señal de escalar| FC
+    FC -->|certificados, cursos, citas| DB
+    FC -->|adjuntos| ST
+    FC -->|POST /escalamientos| ADMIN
+
+    style W fill:#378ADD,stroke:#185FA5,color:#fff
+    style API fill:#7F77DD,stroke:#3C3489,color:#fff
+    style FC fill:#7F77DD,stroke:#3C3489,color:#fff
+    style FAQ fill:#7F77DD,stroke:#3C3489,color:#fff
+    style DB fill:#888780,stroke:#5F5E5A,color:#fff
+    style ST fill:#888780,stroke:#5F5E5A,color:#fff
+    style ADMIN fill:#1D9E75,stroke:#0F6E56,color:#fff
+```
+
+**Justificación del diseño:**
+
+* **Cliente-servidor desacoplado, no microservicios completos:** dado el tamaño del equipo (4 personas) y la carga esperada (< 5 req/s), un backend modular único (API + Controlador de flujos + FAQ como módulos internos) cumple los mismos objetivos de desacople que microservicios separados, sin la sobrecarga operativa de desplegar y orquestar varios servicios independientes. Los módulos están separados por responsabilidad para poder extraerlos como microservicios más adelante si el volumen lo justifica.
+* **Separación Controlador de flujos vs. módulo FAQ:** las rutas críticas del negocio (validar certificado, agendar cita) son deterministas y no dependen de un modelo de lenguaje — esto cumple el NFR de tiempo de respuesta (< 2s) y de seguridad (el estado del certificado nunca pasa por un LLM). El LLM solo interviene en preguntas de texto libre, con un umbral de confianza que dispara el escalamiento (D1), igual que lo describe el mapa de flujo de los mockups.
+* **PostgreSQL sobre NoSQL:** las relaciones Trabajador–Certificado–Cita–SesiónDeCurso son estables y con cardinalidades conocidas (4.3); además, el agendamiento requiere una transacción atómica al descontar un cupo, algo que un modelo relacional resuelve de forma nativa y una base documental requeriría simular.
+* **Frontend embebible y stateless en el backend:** permite que, si Asis Altura decide sumar el canal de WhatsApp (fuera de alcance del MVP, 4.1), solo se agregue un nuevo cliente que consuma la misma API REST, sin duplicar lógica de negocio.
 
 # Diseño de Interfaces (Mockups)
 
