@@ -1,10 +1,8 @@
 # Calidad del Software
 
-Con el objetivo de mantener un código consistente, legible y mantenible, el proyecto Alturia utiliza herramientas de análisis estático, formateo y validación automática. Estas herramientas permiten establecer criterios comunes para el equipo y detectar problemas antes de integrar cambios al proyecto.
+Con el objetivo de mantener un código consistente, legible y mantenible, el proyecto Alturia utiliza herramientas de análisis estático, formateo y validación automática.
 
 ## Comandos utilizados para control de calidad
-
-Los principales comandos utilizados para revisar la calidad del código son:
 
 | Comando | Función |
 |---|---|
@@ -35,7 +33,7 @@ Las principales convenciones utilizadas son:
 - Variables, funciones y parámetros: `camelCase`.
 - Clases y tipos: `PascalCase`.
 - Constantes: se permite `UPPER_CASE`, además de los formatos requeridos según su función dentro del framework.
-- Los archivos de NestJS conservan los sufijos correspondientes a su responsabilidad, por ejemplo:
+- Los archivos de NestJS conservan los sufijos correspondientes a su responsabilidad:
   - `*.controller.ts`
   - `*.service.ts`
   - `*.module.ts`
@@ -55,3 +53,89 @@ La configuración utilizada es:
   "trailingComma": "all",
   "endOfLine": "auto"
 }
+```
+
+El formato puede aplicarse automáticamente mediante:
+
+```bash
+pnpm --filter api run format
+```
+
+También puede verificarse sin modificar ningún archivo mediante:
+
+```bash
+pnpm --filter api run format:check
+```
+
+La opción `endOfLine: auto` permite compatibilidad entre diferentes sistemas operativos, especialmente Windows y Linux.
+
+### TypeScript
+
+El API utiliza TypeScript con el modo estricto habilitado:
+
+```json
+"strict": true
+```
+
+Esto aumenta las validaciones realizadas por TypeScript y permite detectar problemas relacionados con tipos durante el desarrollo y la compilación.
+
+También se utiliza:
+
+```json
+"forceConsistentCasingInFileNames": true
+```
+
+para mantener consistencia en el uso de mayúsculas y minúsculas en los nombres de archivos importados.
+
+### Oxlint
+
+Los proyectos `dashboard` y `widget` utilizan **Oxlint** para realizar análisis estático del frontend.
+
+Su configuración incorpora reglas para React y TypeScript, incluyendo validaciones relacionadas con React Hooks.
+
+## Integración continua
+
+El proyecto cuenta con un workflow de integración continua ubicado en:
+
+```text
+.github/workflows/ci.yml
+```
+
+Para el API se realizan automáticamente verificaciones de:
+
+- ESLint.
+- Formato con Prettier.
+- Build.
+- Migraciones de Prisma.
+- Pruebas unitarias.
+- Pruebas end-to-end.
+
+Para `dashboard` y `widget` se realizan:
+
+- Lint.
+- Build.
+
+De esta manera, los estándares de calidad utilizados durante el desarrollo también son verificados automáticamente mediante GitHub Actions.
+
+## Flujo de trabajo
+
+Los cambios se desarrollan en ramas independientes y posteriormente se integran a `main` mediante Pull Requests.
+
+Como parte del trabajo de calidad del software se creó la rama `quality-software-daniel`, donde se realizaron las siguientes mejoras:
+
+- Incorporación de convenciones de nombramiento verificables mediante ESLint.
+- Separación de `lint` y `lint:fix`.
+- Incorporación de `format:check`.
+- Configuración de Prettier para compatibilidad entre Windows y Linux.
+
+Estas modificaciones fueron integradas mediante el Pull Request **#29 - Improve API code quality configuration**.
+
+Antes del merge, los checks automáticos de GitHub Actions finalizaron correctamente y el Pull Request no presentó conflictos con `main`.
+
+## Referencias
+
+- TypeScript ESLint - Naming Convention: https://typescript-eslint.io/rules/naming-convention/
+- ESLint: https://eslint.org/docs/latest/
+- Prettier: https://prettier.io/docs/options
+- TypeScript - Strict: https://www.typescriptlang.org/tsconfig/strict.html
+- GitHub Flow: https://docs.github.com/en/get-started/using-github/github-flow
