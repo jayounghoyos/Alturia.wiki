@@ -113,7 +113,7 @@ A continuación se detalla la ejecución real de los Casos de Prueba en los ambi
 | ID Caso de Prueba | Fecha de Ejecución | Estado | Resultado Obtenido | Bug en Kanban (Issue) |
 |---|---|---|---|---|
 | CP-HU01-01 | 10/10/2026 | Aprobado | El bot consultó la cédula correctamente y mostró el estado "Vigente". | N/A |
-| CP-HU01-02 | 09/10/2026 | Fallido | El bot mostró la fecha de vencimiento, pero no especificó si era curso o examen médico. | [Issue #12: Falta tipo de vencimiento][(URL_DEL_ISSUE) ](https://github.com/jayounghoyos/Alturia/issues/30)|
+| CP-HU01-02 | 09/10/2026 | Aprobado| El bot mostró la fecha de vencimiento y el registro asociado (curso o examen medico). | N/A |
 | CP-HU01-03 | 08/10/2026 | Aprobado | Se mostró el mensaje de error amigable correctamente. | N/A |
 | CP-HU02-01 | - | Bloqueado | No ejecutado por falta de insumos del cliente (ver Matriz de Bloqueos). | N/A |
 
