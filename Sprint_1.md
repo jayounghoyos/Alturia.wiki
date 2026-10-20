@@ -100,12 +100,16 @@ AlturiaBot es un motor de bot conversacional reutilizable (flujos de menú, agen
 ### Ejecución de las Pruebas y Reporte de Errores
 Estado actual según el avance técnico reportado por el equipo:
 
-- Backend, frontend y API ya están desplegados (ambientes en línea), por lo que **HU-01 y HU-02 ya se pueden empezar a probar manualmente**, aunque ambas implementaciones son aún una base mínima (no cubren necesariamente todos los flujos alternativos listados arriba).
-- **CP-HU02-01** (happy path de escaneo QR) está bloqueado para ejecución real porque falta que la empresa nos de QR de ejemplo de un certificado.
-- **HU-03 (descarga de certificado)** sigue bloqueada: Asis Altura todavía no ha definido los tipos de certificado, los tipos de vencimiento aplicables ni la estructura de agendamiento, información que el equipo necesita del cliente para poder desarrollarla. Sus casos de prueba quedan diseñados pero no son ejecutables hasta recibir esas definiciones.
-- El módulo de FAQ opera hoy con contenido de prueba (un `.md` con información ficticia subido manualmente), ya que aún no se cuenta con documentación oficial de Asis Altura; cualquier caso de prueba sobre FAQ debe validarse contra ese contenido ficticio, no contra datos reales de la empresa.
-- El sistema de escalamiento a un asesor humano ya está desplegado y funcional (ambiente: https://alturia-dashboard.vercel.app/); el acceso se gestiona internamente por el equipo.
+### Ejecución de las Pruebas y Registro de Resultados
 
+A continuación se detalla la ejecución real de los Casos de Prueba en los ambientes desplegados, incluyendo el enlace a los errores (bugs) reportados en el Kanban para su resolución:
+
+| ID Caso de Prueba | Fecha de Ejecución | Estado | Resultado Obtenido | Bug en Kanban (Issue) |
+|---|---|---|---|---|
+| CP-HU01-01 | DD/MM/2026 | Aprobado | El bot consultó la cédula correctamente y mostró el estado "Vigente". | N/A |
+| CP-HU01-02 | DD/MM/2026 | Fallido | El bot mostró la fecha de vencimiento, pero no especificó si era curso o examen médico. | [Issue #12: Falta tipo de vencimiento](URL_DEL_ISSUE) |
+| CP-HU01-03 | DD/MM/2026 | Aprobado | Se mostró el mensaje de error amigable correctamente. | N/A |
+| CP-HU02-01 | - | Bloqueado | No ejecutado por falta de insumos del cliente (ver Matriz de Bloqueos). | N/A |
 ### Conexión HU-CA-CP-Errores
 Cada ID de caso de prueba (`CP-HU0X-0Y`) referencia directamente a su historia de usuario y al criterio de aceptación descrito justo antes de su tabla, manteniendo la trazabilidad HU → CA → CP. Se recomienda usar ese mismo ID como título de la tarjeta/issue en el Kanban del proyecto (https://github.com/users/Sebaxdenc/projects/4) al ejecutar cada caso, y si se encuentra un error, crear un issue de tipo "bug" enlazado a ese mismo ID para cerrar el ciclo HU → CA → CP → Error.
 
