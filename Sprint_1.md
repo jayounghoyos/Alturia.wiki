@@ -9,7 +9,7 @@ Para la verificación del funcionamiento del producto, a continuación se presen
 - **Despliegue del API (Backend):** [[URL_DEL_API]](https://alturia-api.onrender.com/)
 
 **Credenciales / Instrucciones de prueba:**
-*Para probar el bot desplegado, ingresa a la URL del frontend y utiliza la cédula de prueba `XXXXX` para validar un certificado exitoso. Para acceder al dashboard de escalamiento, utiliza el usuario `admin@asisaltura.co` y clave `12345@@54321`.*
+*Para probar el bot desplegado, ingresa a la URL del frontend y empieza a chatear. Para acceder al dashboard de escalamiento, utiliza el usuario `admin@asisaltura.co` y clave `12345@@54321`.*
 
 ## 1. Caso de Negocio 
 
