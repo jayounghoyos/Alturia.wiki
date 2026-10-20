@@ -54,7 +54,7 @@ backend y un cálculo confiable de vigencia a partir de `expiresAt`.
 ### Enlaces
 
 | Componente | Enlace |
-| --- | --- | --- |
+| --- | --- | 
 | Widget/frontend | [URL del widget](https://portafolio-web-nine-lyart.vercel.app/) | 
 | Dashboard | [alturia-dashboard.vercel.app](https://alturia-dashboard.vercel.app/) |
 | API | [alturia-api.onrender.com](https://alturia-api.onrender.com/) |
