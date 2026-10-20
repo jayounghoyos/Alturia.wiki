@@ -106,9 +106,6 @@ Para garantizar la transparencia en los impedimentos del Sprint, se gestionan fo
 | CP-HU03-02 | Alternativo | Dado un trabajador con certificado vencido, cuando solicita la descarga, el bot debe permitir descargarlo indicando visiblemente que está vencido — **a confirmar con el cliente si en cambio debe bloquearse la descarga**. |
 | CP-HU03-03 | Alternativo (error) | Dado un usuario sin certificados registrados, cuando intenta descargar uno, el bot debe mostrar un mensaje indicando que no hay documento disponible. |
 
-### Ejecución de las Pruebas y Reporte de Errores
-Estado actual según el avance técnico reportado por el equipo:
-
 ### Ejecución de las Pruebas y Registro de Resultados
 
 A continuación se detalla la ejecución real de los Casos de Prueba en los ambientes desplegados, incluyendo el enlace a los errores (bugs) reportados en el Kanban para su resolución:
@@ -119,6 +116,19 @@ A continuación se detalla la ejecución real de los Casos de Prueba en los ambi
 | CP-HU01-02 | 09/10/2026 | Fallido | El bot mostró la fecha de vencimiento, pero no especificó si era curso o examen médico. | [Issue #12: Falta tipo de vencimiento][(URL_DEL_ISSUE) ](https://github.com/jayounghoyos/Alturia/issues/30)|
 | CP-HU01-03 | 08/10/2026 | Aprobado | Se mostró el mensaje de error amigable correctamente. | N/A |
 | CP-HU02-01 | - | Bloqueado | No ejecutado por falta de insumos del cliente (ver Matriz de Bloqueos). | N/A |
+
+### Evidencias Gráficas de Ejecución
+
+A continuación se adjuntan las capturas de pantalla que demuestran la ejecución real de los casos de prueba en los ambientes desplegados:
+
+**Evidencia CP-HU01-01 (Cédula Vigente):**
+*(Inserta aquí la imagen: `![Evidencia CP-HU01-01](URL_DE_LA_IMAGEN.png)` donde se vea al bot respondiendo correctamente con el estado "Vigente" y la fecha de la cédula de prueba).*
+
+**Evidencia CP-HU01-02 (Cédula Vencida - Bug Reportado):**
+*(Inserta aquí la imagen: `![Evidencia CP-HU01-02](URL_DE_LA_IMAGEN.png)` donde se evidencie la respuesta del bot omitiendo el tipo de vencimiento, lo cual respalda la creación del Issue #12).*
+
+**Evidencia CP-HU01-03 (Cédula No Encontrada):**
+<img width="567" height="940" alt="cedula inexistente" src="https://github.com/user-attachments/assets/f2c87f01-7eac-44e3-8982-133c16b2d3ea" />
 
 ### Conexión HU-CA-CP-Errores
 Cada ID de caso de prueba (`CP-HU0X-0Y`) referencia directamente a su historia de usuario y al criterio de aceptación descrito justo antes de su tabla, manteniendo la trazabilidad HU → CA → CP. Se recomienda usar ese mismo ID como título de la tarjeta/issue en el Kanban del proyecto (https://github.com/users/Sebaxdenc/projects/4) al ejecutar cada caso, y si se encuentra un error, crear un issue de tipo "bug" enlazado a ese mismo ID para cerrar el ciclo HU → CA → CP → Error.
