@@ -53,47 +53,11 @@ backend y un cálculo confiable de vigencia a partir de `expiresAt`.
 
 ### Enlaces
 
-| Componente | Enlace | Estado |
+| Componente | Enlace |
 | --- | --- | --- |
-| Widget/frontend | [URL del widget](https://portafolio-web-nine-lyart.vercel.app/) | Verificar que incluya la versión QR |
-| Dashboard | [alturia-dashboard.vercel.app](https://alturia-dashboard.vercel.app/) | Disponible desde Sprint 1 |
-| API | [alturia-api.onrender.com](https://alturia-api.onrender.com/) | Verificar migración y seed en Neon |
-| Base de datos | Neon | No publicar la cadena de conexión |
-
-> **Importante:** los enlaces heredados del Sprint 1 deben verificarse después
-> del deployment del Sprint 2. Reemplazar la URL del widget si la demo está
-> publicada en otro proyecto de Vercel.
-
-### Datos demo para la presentación
-
-Después de aplicar la migración y el seed contra Neon, se pueden usar estos
-payloads como contenido de un código QR:
-
-```text
-demo-worker1-course
-demo-worker1-medical
-demo-worker2-course
-demo-worker2-medical
-```
-
-El backend también acepta los siguientes formatos preparados para una futura
-integración:
-
-```text
-alturia://certificate/demo-worker1-course
-https://example.com/certificates/demo-worker1-course
-https://example.com/verify?token=demo-worker1-course
-```
-
-Comandos para preparar Neon:
-
-```powershell
-$env:DATABASE_URL = "<cadena de conexión de Neon>"
-pnpm --filter api exec prisma migrate deploy
-pnpm --filter api run seed
-```
-
-No incluir la cadena de conexión ni credenciales en esta Wiki.
+| Widget/frontend | [URL del widget](https://portafolio-web-nine-lyart.vercel.app/) | 
+| Dashboard | [alturia-dashboard.vercel.app](https://alturia-dashboard.vercel.app/) |
+| API | [alturia-api.onrender.com](https://alturia-api.onrender.com/) |
 
 ### Evidencias de demostración
 
