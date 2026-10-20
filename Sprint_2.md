@@ -13,13 +13,8 @@
 | Cliente piloto | Asis Altura |
 | Sprint | 2 |
 | Fecha de corte | 20/10/2026 |
-| Repositorio | [Sebaxdenc/Alturia](https://github.com/Sebaxdenc/Alturia) |
+| Repositorio | [jayounghoyos/Alturia](https://github.com/Sebaxdenc/Alturia) |
 | Tablero | [Kanban del proyecto](https://github.com/users/Sebaxdenc/projects/4) |
-| Rama de entrega | `[POR COMPLETAR: rama o commit que se presentará]` |
-| Product Owner | `[POR COMPLETAR]` |
-| Scrum Master | `[POR COMPLETAR]` |
-| Tech Lead | `[POR COMPLETAR]` |
-| Integrantes | Sebastian Medina; Juan Andrés Young Hoyos; `[POR COMPLETAR]` |
 
 ### Objetivo del Sprint
 
