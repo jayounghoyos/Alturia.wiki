@@ -122,10 +122,10 @@ A continuación se detalla la ejecución real de los Casos de Prueba en los ambi
 A continuación se adjuntan las capturas de pantalla que demuestran la ejecución real de los casos de prueba en los ambientes desplegados:
 
 **Evidencia CP-HU01-01 (Cédula Vigente):**
-*(Inserta aquí la imagen: `![Evidencia CP-HU01-01](URL_DE_LA_IMAGEN.png)` donde se vea al bot respondiendo correctamente con el estado "Vigente" y la fecha de la cédula de prueba).*
+<img width="546" height="858" alt="resultado correcto y vigente" src="https://github.com/user-attachments/assets/a4aa700b-6269-4187-aeec-dcbadb2aa707" />
 
 **Evidencia CP-HU01-02 (Cédula Vencida - Bug Reportado):**
-*(Inserta aquí la imagen: `![Evidencia CP-HU01-02](URL_DE_LA_IMAGEN.png)` donde se evidencie la respuesta del bot omitiendo el tipo de vencimiento, lo cual respalda la creación del Issue #12).*
+<img width="517" height="847" alt="bug cedula vencida" src="https://github.com/user-attachments/assets/fe84e89e-0911-4269-bdd2-2970df5b1e8c" />
 
 **Evidencia CP-HU01-03 (Cédula No Encontrada):**
 <img width="567" height="940" alt="cedula inexistente" src="https://github.com/user-attachments/assets/f2c87f01-7eac-44e3-8982-133c16b2d3ea" />
