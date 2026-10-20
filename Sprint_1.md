@@ -1,5 +1,16 @@
 # Sprint 1 — AlturiaBot
 
+## 0. Demostración y Accesos del Sprint 1
+
+Para la verificación del funcionamiento del producto, a continuación se presentan las evidencias y enlaces de despliegue:
+
+- **Despliegue del Frontend / Widget:** [URL_DEL_FRONTEND]
+- **Despliegue del Dashboard (Escalamiento):** [https://alturia-dashboard.vercel.app/](https://alturia-dashboard.vercel.app/)
+- **Despliegue del API (Backend):** [[URL_DEL_API]](https://alturia-api.onrender.com/)
+
+**Credenciales / Instrucciones de prueba:**
+*Para probar el bot desplegado, ingresa a la URL del frontend y utiliza la cédula de prueba `XXXXX` para validar un certificado exitoso. Para acceder al dashboard de escalamiento, utiliza el usuario `admin@prueba.com` y clave `12345`.*
+
 ## 1. Caso de Negocio 
 
 ### Sección 1. Descripción del Negocio
