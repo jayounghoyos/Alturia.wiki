@@ -4,7 +4,7 @@
 
 Para la verificación del funcionamiento del producto, a continuación se presentan las evidencias y enlaces de despliegue:
 
-- **Despliegue del Frontend / Widget:** [URL_DEL_FRONTEND]
+- **Despliegue del Frontend / Widget:** [[URL_DEL_FRONTEND]](https://portafolio-web-nine-lyart.vercel.app/)
 - **Despliegue del Dashboard (Escalamiento):** [https://alturia-dashboard.vercel.app/](https://alturia-dashboard.vercel.app/)
 - **Despliegue del API (Backend):** [[URL_DEL_API]](https://alturia-api.onrender.com/)
 
