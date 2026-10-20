@@ -113,15 +113,6 @@ backend y un cálculo confiable de vigencia a partir de `expiresAt`.
 
 `[POR COMPLETAR: insertar evidencia de Postman, Insomnia, curl o navegador]`
 
-Ejemplo de solicitud:
-
-```http
-POST /api/certificates/qr
-Content-Type: application/json
-
-{"payload":"demo-worker1-course"}
-```
-
 ---
 
 ## 2. Producto software — MVP Versión 2
