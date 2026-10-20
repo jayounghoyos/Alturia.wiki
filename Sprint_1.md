@@ -278,4 +278,4 @@ Para demostrar el funcionamiento de los controles de calidad documentados, a con
 <img width="1917" height="1078" alt="captura de integracion continua" src="https://github.com/user-attachments/assets/245222d4-15f7-448f-a773-8a39b00795a0" />
 
 **Captura de Análisis Estático Local:**
-*(Inserta aquí una imagen de tu terminal: `![Terminal linting](URL_DE_TU_IMAGEN.png)` mostrando el resultado exitoso de correr `pnpm lint` y `pnpm test`).*
+<img width="1917" height="1078" alt="captura de analisis estatico local" src="https://github.com/user-attachments/assets/bab18e7b-7a15-48da-a18a-cbfe53653687" />
