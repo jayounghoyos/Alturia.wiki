@@ -266,3 +266,16 @@ Antes del merge, los checks automáticos de GitHub Actions finalizaron correctam
 - Prettier: https://prettier.io/docs/options
 - TypeScript - Strict: https://www.typescriptlang.org/tsconfig/strict.html
 - GitHub Flow: https://docs.github.com/en/get-started/using-github/github-flow
+
+### Evidencias de Ejecución del Pipeline y Calidad
+
+Para demostrar el funcionamiento de los controles de calidad documentados, a continuación se presentan las evidencias de integración continua:
+
+- **Enlace al Pipeline Exitoso (GitHub Actions):** [Ver ejecución del workflow CI][(URL_DE_TU_ACTION_EN_GITHUB_QUE_ESTE_EN_VERDE)](https://github.com/jayounghoyos/Alturia/actions/workflows/ci.yml)
+- **Evidencia del Pull Request #28:** [Ver PR #28 en GitHub][(URL_DEL_PR)](https://github.com/jayounghoyos/Alturia/actions/runs/32605962376)
+
+**Captura de Integración Continua:**
+*(Inserta aquí una imagen: `![CI Pipeline Exitoso](URL_DE_TU_IMAGEN_DEL_CHECK_VERDE.png)` donde se vean los checks de ESLint, Prettier, Build y Tests pasando correctamente en GitHub).*
+
+**Captura de Análisis Estático Local:**
+*(Inserta aquí una imagen de tu terminal: `![Terminal linting](URL_DE_TU_IMAGEN.png)` mostrando el resultado exitoso de correr `pnpm lint` y `pnpm test`).*
