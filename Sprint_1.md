@@ -124,7 +124,7 @@ A continuación se adjuntan las capturas de pantalla que demuestran la ejecució
 **Evidencia CP-HU01-01 (Cédula Vigente):**
 <img width="546" height="858" alt="resultado correcto y vigente" src="https://github.com/user-attachments/assets/a4aa700b-6269-4187-aeec-dcbadb2aa707" />
 
-**Evidencia CP-HU01-02 (Cédula Vencida - Bug Reportado):**
+**Evidencia CP-HU01-02 (Cédula Vencida):**
 <img width="517" height="847" alt="bug cedula vencida" src="https://github.com/user-attachments/assets/fe84e89e-0911-4269-bdd2-2970df5b1e8c" />
 
 **Evidencia CP-HU01-03 (Cédula No Encontrada):**
