@@ -275,7 +275,7 @@ Para demostrar el funcionamiento de los controles de calidad documentados, a con
 - **Evidencia del Pull Request #28:** [(Ver PR #28 en GitHub)](https://github.com/jayounghoyos/Alturia/actions/runs/32605962376)
 
 **Captura de Integración Continua:**
-*(Inserta aquí una imagen: `![CI Pipeline Exitoso](URL_DE_TU_IMAGEN_DEL_CHECK_VERDE.png)` donde se vean los checks de ESLint, Prettier, Build y Tests pasando correctamente en GitHub).*
+<img width="1917" height="1078" alt="captura de integracion continua" src="https://github.com/user-attachments/assets/245222d4-15f7-448f-a773-8a39b00795a0" />
 
 **Captura de Análisis Estático Local:**
 *(Inserta aquí una imagen de tu terminal: `![Terminal linting](URL_DE_TU_IMAGEN.png)` mostrando el resultado exitoso de correr `pnpm lint` y `pnpm test`).*
