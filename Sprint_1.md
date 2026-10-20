@@ -285,7 +285,7 @@ Para demostrar el funcionamiento de los controles de calidad documentados, a con
 - **Evidencia del Pull Request #28:** [(Ver PR #28 en GitHub)](https://github.com/jayounghoyos/Alturia/actions/runs/32605962376)
 
 **Captura de Integración Continua:**
-<img width="1500" height="1000" alt="captura de integracion continua" src="https://github.com/user-attachments/assets/245222d4-15f7-448f-a773-8a39b00795a0" />
+<img width="2000" height="1000" alt="captura de integracion continua" src="https://github.com/user-attachments/assets/245222d4-15f7-448f-a773-8a39b00795a0" />
 
 **Captura de Análisis Estático Local:**
-<img width="1500" height="1000" alt="captura de analisis estatico local" src="https://github.com/user-attachments/assets/bab18e7b-7a15-48da-a18a-cbfe53653687" />
+<img width="2000" height="1000" alt="captura de analisis estatico local" src="https://github.com/user-attachments/assets/bab18e7b-7a15-48da-a18a-cbfe53653687" />
