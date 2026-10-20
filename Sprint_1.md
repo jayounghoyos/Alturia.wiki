@@ -68,6 +68,15 @@ AlturiaBot es un motor de bot conversacional reutilizable (flujos de menú, agen
 
 > Las historias de usuario comprometidas para el Sprint 1 son **HU-01**, **HU-02** y **HU-03** (ver Story Mapping / Kanban del proyecto: https://github.com/users/Sebaxdenc/projects/4). Para cada una se listan sus criterios de aceptación (ya definidos en el backlog) y al menos dos casos de prueba: uno de camino feliz y uno o más alternativos, siguiendo el formato "Dado / Cuando / Debe" pedido por la rúbrica.
 
+### Matriz de Bloqueos (Dependencias del Cliente)
+
+Para garantizar la transparencia en los impedimentos del Sprint, se gestionan formalmente los siguientes bloqueos que dependen del cliente (Asis Altura):
+
+| ID Bloqueo | Descripción del Impedimento | Impacto en el Sprint | Acción de Mitigación / Estado |
+|---|---|---|---|
+| **BLK-01** | El cliente no ha suministrado códigos QR reales de prueba. | Bloquea la ejecución de CP-HU02-01. | Se solicitó formalmente el 30/09/2026 vía correo. En espera de respuesta. |
+| **BLK-02** | Falta definición de tipos de certificado y estructura de datos de agendamiento. | Bloquea el desarrollo y pruebas de la HU-03 completa. | Se diseñaron los mocks preliminares y los casos de prueba teóricos. Se agendó reunión de definición técnica para el próximo sprint. |
+
 ### Diseño de Casos de Prueba
 
 #### HU-01: Revisión de los dos tipos de vencimiento
