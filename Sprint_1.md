@@ -11,6 +11,25 @@ Para la verificación del funcionamiento del producto, a continuación se presen
 **Credenciales / Instrucciones de prueba:**
 *Para probar el bot desplegado, ingresa a la URL del frontend y empieza a chatear. Para acceder al dashboard de escalamiento, utiliza el usuario `admin@asisaltura.co` y clave `12345@@54321`.*
 
+
+## ¿cómo es el flujo de uso de la aplicación? 
+(como nuestro equipo usa servicios gratuitos se recomienda abrir este enlace primero https://alturia-api.onrender.com/ para que los servidores gratuitos que usamos puedan cargar correctametne la app).
+
+1) Si eres admin de la empresa que va a responder y darle soporte a los chats de los usuarios cuando ellos escalen a un humano entonces usas esta plataforma, utiliza el usuario `admin@asisaltura.co` y clave `12345@@54321`.* 
+
+<img width="1078" height="628" alt="image" src="https://github.com/user-attachments/assets/1f549d21-99a8-49b3-aa63-c8645d1b9d2a" />
+
+2) **El proyecto es un RAGSAS** por lo que se está usando está página [[URL_DEL_FRONTEND]](https://portafolio-web-nine-lyart.vercel.app/) pero eso solo para demostrar que al ser un SAS se puede insertar el Chat en cualquier página, incluso un portafolio.
+
+
+<img width="1488" height="763" alt="image" src="https://github.com/user-attachments/assets/f4629ef2-b716-4b82-b872-ce7313f5aee8" />
+
+3) En esta sección se pueden usar varios de los features de la applicación y más importante el escalar el caso a un humano en caso de que el chat no pueda responder la pregunta. Se puede presionar el botón o pedir que se escale al asesor humano.
+
+<img width="422" height="700" alt="image" src="https://github.com/user-attachments/assets/9b96a653-cc4e-45e1-b611-ed30aa3b320c" />
+
+ 
+
 ## 1. Caso de Negocio 
 
 ### Sección 1. Descripción del Negocio
