@@ -242,12 +242,6 @@ La HU-01 del Sprint 1 se conserva como regresión funcional.
 | Librería `@zxing/browser` | licencia | 0 | 1 | 0 | Dependencia open source |
 | **TOTAL INVERSIÓN INICIAL** |  |  |  | **32.400.000** |  |
 
-El presupuesto anterior consolida el [presupuesto operativo detallado](./presupuesto-operativo-alturia.html).
-Los equipos y el trabajo del equipo se consideran inversión inicial; si el
-proyecto se evalúa únicamente por desembolso de caja, el costo inicial mínimo
-sería de `$12.400.000` (infraestructura, marketing y equipos), sin valorar las
-horas académicas.
-
 ### 4.2 Presupuesto de operación — costos fijos
 
 | Rubro | Valor mensual (COP) | Observación |
