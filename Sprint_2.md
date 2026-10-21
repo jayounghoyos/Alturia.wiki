@@ -223,60 +223,113 @@ La HU-01 del Sprint 1 se conserva como regresión funcional.
 
 ## 4. Caso de negocio — Sección 4: Finanzas
 
-> Los valores de personal y operación deben diligenciarse con los datos reales
-> del equipo. Los valores de infraestructura que aparecen como `$0` son una
-> estimación del plan gratuito y deben confirmarse en las cuentas activas.
+> **Cifras en pesos colombianos (COP).** Esta proyección representa el caso de
+> negocio de AlturiaBot como un SaaS B2B y no constituye una factura ni una
+> cotización contractual. Cuando se usa trabajo del equipo, se registra su
+> valor económico aunque no exista un desembolso de caja. Los servicios con
+> plan gratuito se presentan como costo de caja `$0` para el MVP, pero deben
+> revisarse antes de pasar a producción.
 
 ### 4.1 Presupuesto de pre-operación
 
 | Rubro | Unidad | Costo unitario (COP) | Cantidad | Subtotal (COP) | Fuente/observación |
 | --- | --- | ---: | ---: | ---: | --- |
-| Personal de desarrollo | hora | `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` | Definir tarifa o trabajo académico |
-| Personal de pruebas/documentación | hora | `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` | Incluye evidencias y Wiki |
-| Equipos | equipo | `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` | Portátiles, cámara o celular |
-| Neon PostgreSQL | proyecto | 0 en plan demo | 1 | 0 | Confirmar límites del plan |
-| Render API | servicio | 0 en plan demo | 1 | 0 | Puede tener cold start |
-| Vercel frontend | proyecto | 0 en plan demo | 2 | 0 | Widget y dashboard |
-| OpenRouter | cuenta/modelo | 0 para modelo free actual | 1 | 0 | Verificar disponibilidad del modelo |
+| Personal de desarrollo | paquete MVP | 14.000.000 | 1 | 14.000.000 | Equivalente económico de arquitectura, API, frontend, BD e integración |
+| Personal de pruebas y documentación | paquete MVP | 6.000.000 | 1 | 6.000.000 | Pruebas, evidencias, documentación y preparación de entrega |
+| Equipos de cómputo | equipo | 4.500.000 | 2 | 9.000.000 | Portátiles de desarrollo; costo de compra inicial |
+| Infraestructura y herramientas de preparación | paquete | 1.400.000 | 1 | 1.400.000 | Servidores, BD, almacenamiento y créditos de IA previstos |
+| Marketing y prospección inicial | paquete | 2.000.000 | 1 | 2.000.000 | Identidad visual, landing comercial y prospección B2B |
 | Librería `@zxing/browser` | licencia | 0 | 1 | 0 | Dependencia open source |
-| Dominio/SSL | dominio | `[POR COMPLETAR]` | 1 | `[POR COMPLETAR]` | Si se compra dominio propio |
-| Transporte | desplazamiento | `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` | Visitas o pruebas con cliente |
-| Registro de propiedad intelectual | trámite | `[POR COMPLETAR]` | 1 | `[POR COMPLETAR]` | Si aplica |
-| Publicidad | campaña | `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` | Fuera del MVP actual |
-| **TOTAL** |  |  |  | **`[POR COMPLETAR]`** |  |
+| **TOTAL INVERSIÓN INICIAL** |  |  |  | **32.400.000** |  |
+
+El presupuesto anterior consolida el [presupuesto operativo detallado](./presupuesto-operativo-alturia.html).
+Los equipos y el trabajo del equipo se consideran inversión inicial; si el
+proyecto se evalúa únicamente por desembolso de caja, el costo inicial mínimo
+sería de `$12.400.000` (infraestructura, marketing y equipos), sin valorar las
+horas académicas.
 
 ### 4.2 Presupuesto de operación — costos fijos
 
 | Rubro | Valor mensual (COP) | Observación |
 | --- | ---: | --- |
-| Neon | 0 en plan demo | Confirmar uso y límites |
-| Render | 0 en plan demo | Servicio puede dormir por inactividad |
-| Vercel | 0 en plan demo | Confirmar límites del proyecto |
-| Dominio | `[POR COMPLETAR]` | Solo si se usa dominio propio |
-| Mantenimiento técnico | `[POR COMPLETAR]` | Horas mensuales estimadas |
-| **TOTAL FIJO** | **`[POR COMPLETAR]`** |  |
+| Personal de soporte y mantenimiento | 5.000.000 | Atención de incidencias, ajustes y actualización de conocimiento |
+| Administración y gestión comercial | 2.000.000 | Seguimiento de clientes, facturación y prospección |
+| Operación mínima de plataforma | 1.200.000 | Reserva para pasar de planes demo a planes productivos |
+| **TOTAL FIJO BASE** | **8.200.000** | Presupuesto mensual de referencia |
+
+La operación mínima puede costar menos durante el piloto porque Neon,
+Render y Vercel tienen servicios en plan demo. Se conserva una reserva de
+`$1.200.000` mensuales para no confundir el costo promocional actual con el
+costo sostenible del producto. El dominio, si se compra, se incluye dentro de
+la operación mínima; no se duplica como un rubro adicional.
+
+El valor variable es un promedio de referencia: la proyección mensual también
+contempla costos de activación, soporte y crecimiento que no aumentan de forma
+perfectamente lineal con el número de clientes.
 
 ### 4.3 Presupuesto de operación — costos variables
 
 | Rubro | Valor por unidad/cliente (COP) | Observación |
 | --- | ---: | --- |
-| Consultas al proveedor LLM | `[POR COMPLETAR]` | Depende del proveedor y tokens |
-| Almacenamiento adicional | `[POR COMPLETAR]` | Depende del plan |
-| Soporte por cliente | `[POR COMPLETAR]` | Tiempo de atención |
-| Mensajería/WhatsApp futuro | `[POR COMPLETAR]` | Fuera del MVP |
-| **TOTAL VARIABLE ESTIMADO** | **`[POR COMPLETAR]`** |  |
+| Consumo incremental de plataforma, LLM y almacenamiento | 55.000 | Promedio redondeado por cliente activo/mes; depende de consultas y documentos |
+| Soporte incremental | Incluido en la reserva | Se activa cuando el volumen exige horas adicionales |
+| Mensajería/WhatsApp | No incluido | Canal futuro; se cotiza cuando salga del alcance del MVP |
+| **TOTAL VARIABLE DE REFERENCIA** | **55.000** | Valor usado para validar la proyección; no reemplaza la factura del proveedor |
 
-**Datos que necesito del equipo para cerrar Finanzas:**
+### 4.4 Proyección financiera del primer año
 
-- Valor por hora de cada integrante o decisión de valorar el trabajo como
-  aporte académico.
-- Si ya se pagó dominio, hosting, herramientas o transporte.
-- Planes actuales de Neon, Render, Vercel y OpenRouter.
-- Moneda exigida por el curso: COP u otra.
-- Si el presupuesto debe representar costo real o precio comercial del producto.
+La proyección usa un precio mensual promedio decreciente por cliente a medida
+que aumenta el número de clientes y se ofrecen planes B2B. El ingreso no se
+interpreta como una tarifa única obligatoria: es una meta comercial agregada.
+La tabla completa se encuentra en la [proyección financiera del año 1](./proyeccion-primer-año.html).
+
+| Periodo | Clientes B2B al cierre | Ingresos (COP) | Egresos (COP) | Resultado operativo (COP) |
+| --- | ---: | ---: | ---: | ---: |
+| Meses 1–3 | 4 | 9.500.000 | 25.600.000 | -16.100.000 |
+| Meses 4–6 | 12 | 25.500.000 | 26.100.000 | -600.000 |
+| Meses 7–9 | 23 | 45.000.000 | 27.300.000 | 17.700.000 |
+| Meses 10–12 | 38 | 72.000.000 | 29.800.000 | 42.200.000 |
+| **TOTAL AÑO 1** | **38** | **152.000.000** | **108.800.000** | **43.200.000** |
+
+> Los subtotales por trimestre se calculan sumando los doce valores mensuales
+> del documento fuente; por eso el resultado anual coincide con la proyección
+> original.
+
+### 4.5 Indicadores de viabilidad
+
+| Indicador | Resultado | Interpretación |
+| --- | ---: | --- |
+| Margen operativo del año 1 | 28,4% | `$43.200.000 / $152.000.000`; margen antes de impuestos |
+| Recuperación de la inversión inicial | Mes 12 | El acumulado operativo supera los `$32.400.000` al cierre del primer año |
+| Resultado después de recuperar la inversión | 10.800.000 | `$43.200.000 - $32.400.000` |
+| ROI sobre la inversión inicial | 33,3% | `$10.800.000 / $32.400.000` |
+| Punto de equilibrio operativo | Mes 5 | Desde el mes 5 los ingresos mensuales superan los egresos |
+
+### 4.6 Supuestos, sensibilidad y decisión
+
+- La inversión inicial se realiza antes del lanzamiento y se deprecia o
+  amortiza internamente para efectos de análisis; no se incluyen impuestos,
+  comisiones de pasarela, cartera ni costos legales no presupuestados.
+- Los egresos mensuales usados son `$8.500.000`, `$8.500.000`,
+  `$8.600.000`, `$8.600.000`, `$8.700.000`, `$8.800.000`, `$8.900.000`,
+  `$9.100.000`, `$9.300.000`, `$9.600.000`, `$9.900.000` y `$10.300.000`,
+  tal como aparecen en la proyección fuente.
+- En un escenario conservador con ingresos 20% menores, el año cerraría con
+  aproximadamente `$12.800.000` de resultado operativo y no recuperaría toda
+  la inversión inicial. Por tanto, la prioridad comercial es alcanzar al menos
+  el ritmo de adquisición previsto y controlar el costo de soporte.
+- En un escenario favorable con ingresos 20% mayores, el resultado operativo
+  sería aproximadamente `$73.600.000`, antes de impuestos y sin modificar los
+  egresos proyectados.
+
+**Decisión:** el proyecto es financieramente viable como piloto SaaS si se
+mantiene el costo inicial cercano a `$32.400.000`, se alcanza el objetivo de
+38 clientes B2B al cierre del primer año y se reemplazan gradualmente los
+planes gratuitos por infraestructura productiva incluida en el precio. Antes
+de una comercialización formal se deben cotizar los servicios reales y
+reemplazar esta proyección por datos de facturación y consumo.
 
 ---
-
 ## 5. Caso de negocio — Sección 5: Riesgos
 
 ### 5.1 Inventario de riesgos
