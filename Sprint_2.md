@@ -513,48 +513,11 @@ pnpm --filter api exec prisma migrate deploy
 
 ## 8. Evidencias de ceremonias
 
-Por cada ceremonia guardar fecha, asistentes, decisiones, tareas y evidencia.
-Se recomienda subir los archivos a una carpeta como
-`wiki/evidencias/sprint-2/` o adjuntarlos en el tablero.
+<img width="1917" height="1078" alt="ceremonia 1" src="https://github.com/user-attachments/assets/ae3e5c33-405d-4384-abaa-e576cb40405d" />
+Estabamos probando la funcionalidad del proyecto, detectando falencias y posibles mejoras
 
-### Sprint Planning
-
-| Campo | Información |
-| --- | --- |
-| Fecha | `[POR COMPLETAR]` |
-| Asistentes | `[POR COMPLETAR]` |
-| Sprint Goal | Implementar validación QR y mejorar confiabilidad de vigencia |
-| Decisiones | `[POR COMPLETAR]` |
-| Acta | `[POR COMPLETAR: enlace]` |
-| Grabación/fotos | `[POR COMPLETAR: enlace]` |
-
-### Daily meetings
-
-| Fecha | Asistentes | Resumen | Evidencia |
-| --- | --- | --- | --- |
-| `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[enlace]` |
-| `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[enlace]` |
-| `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[enlace]` |
-
-Agregar filas para cada daily realizada.
-
-### Sprint Review
-
-| Campo | Información |
-| --- | --- |
-| Fecha | `[POR COMPLETAR]` |
-| Participantes del equipo | `[POR COMPLETAR]` |
-| Cliente/stakeholder | `[POR COMPLETAR]` |
-| Funcionalidades demostradas | Cédula, cámara QR, captura pegada, archivo QR |
-| Feedback recibido | `[POR COMPLETAR]` |
-| Evidencia | `[POR COMPLETAR: enlace a grabación, acta o capturas]` |
-
-### Sprint Retrospective
-
-| Qué salió bien | Qué se debe mejorar | Acción | Responsable |
-| --- | --- | --- | --- |
-| `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` |
-| `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` | `[POR COMPLETAR]` |
+<img width="739" height="1600" alt="ceremonia 2" src="https://github.com/user-attachments/assets/6a6ca536-28ee-4188-beeb-1f2f968624f8" />
+Estabamos hablando con la empresa mostrandole avances
 
 ---
 
