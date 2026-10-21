@@ -17,6 +17,9 @@
 > actualizado, la estrategia de pruebas, el protocolo de usabilidad y los
 > espacios para las evidencias exigidas por la entrega.
 
+
+# Enlace al video: https://youtu.be/T0MJV0kqQTo
+
 ## 0. Datos generales de la entrega
 
 | Campo | Información |
