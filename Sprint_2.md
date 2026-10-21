@@ -338,7 +338,7 @@ reemplazar esta proyección por datos de facturación y consumo.
 | R6 | Datos demo se mezclan con datos reales en Neon. | Poco probable | Crítico | Moderado | Product Owner | Separar seed manual, migración y datos de producción; revisar antes de sembrar. |
 | R7 | Se exponen datos personales en una respuesta pública. | Poco probable | Crítico | Moderado | Tech Lead | Devolver únicamente tipo, estado y fecha; revisar contratos. |
 | R8 | El proveedor LLM gratuito cambia o deja de estar disponible. | Probable | Moderado | Moderado | Tech Lead | Mantener proveedores intercambiables y configurar modelo por variable de entorno. |
-| R9 | La cobertura automática no cubre errores del QR. | Posible | Moderado | Moderado | `[POR COMPLETAR]` | Agregar happy path y alternativa por cada funcionalidad. |
+| R9 | La cobertura automática no cubre errores del QR. | Posible | Moderado | Moderado | Tech Lead | Agregar happy path y alternativa por cada funcionalidad. |
 | R10 | Falta evidencia de ceremonias o pruebas para la rúbrica. | Posible | Crítico | Alto | Scrum Master | Guardar actas, fotos, grabaciones y links en la carpeta de evidencias. |
 
 ### 5.2 Matriz de probabilidad e impacto
