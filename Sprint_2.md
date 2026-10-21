@@ -1,4 +1,16 @@
-# Sprint 2 — AlturiaBot MVP Versión 2
+# Sprint 2 — AlturiaBot · MVP Versión 2
+
+<p align="center"><img src="https://skillicons.dev/icons?i=ts,nestjs,react,vite,tailwind,postgres,prisma,pnpm,vercel,githubactions&perline=10" alt="Stack tecnológico" /></p>
+
+<p align="center">
+<img src="https://img.shields.io/badge/NestJS-11-E0234E?logo=nestjs&logoColor=white" alt="NestJS" />
+<img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black" alt="React" />
+<img src="https://img.shields.io/badge/PostgreSQL-16%20%2B%20pgvector-4169E1?logo=postgresql&logoColor=white" alt="PostgreSQL" />
+<img src="https://img.shields.io/badge/Prisma-6-2D3748?logo=prisma&logoColor=white" alt="Prisma" />
+<img src="https://img.shields.io/badge/Render-API-46E3B7?logo=render&logoColor=black" alt="Render" />
+<img src="https://img.shields.io/badge/Vercel-Widget%20%2B%20Dashboard-000000?logo=vercel&logoColor=white" alt="Vercel" />
+<img src="https://img.shields.io/badge/GitHub%20Actions-CI-2088FF?logo=githubactions&logoColor=white" alt="GitHub Actions" />
+</p>
 
 > Documento de trabajo para la Wiki del proyecto.  
 > Este documento reúne el avance técnico del Sprint 2, el caso de negocio
