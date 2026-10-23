@@ -20,6 +20,33 @@
 
 # Enlace al video: https://youtu.be/T0MJV0kqQTo
 
+
+## ¿cómo es el flujo de uso de la aplicación? 
+(como nuestro equipo usa servicios gratuitos se recomienda abrir este enlace primero https://alturia-api.onrender.com/ para que los servidores gratuitos que usamos puedan cargar correctametne la app).
+
+1) Si eres admin de la empresa que va a responder y darle soporte a los chats de los usuarios cuando ellos escalen a un humano entonces usas esta plataforma, utiliza el usuario `admin@asisaltura.co` y clave `12345@@54321`.* 
+
+<img width="1078" height="628" alt="image" src="https://github.com/user-attachments/assets/1f549d21-99a8-49b3-aa63-c8645d1b9d2a" />
+
+2) **El proyecto es un RAGSAS** por lo que se está usando está página [[URL_DEL_FRONTEND]](https://portafolio-web-nine-lyart.vercel.app/) pero eso solo para demostrar que al ser un SAS se puede insertar el Chat en cualquier página, incluso un portafolio.
+
+<img width="1267" height="758" alt="image" src="https://github.com/user-attachments/assets/71a1c978-1666-474f-ba57-a29576292a26" />
+
+3) En esta sección se pueden usar varios de los features de la applicación y más importante el escalar el caso a un humano en caso de que el chat no pueda responder la pregunta. Se puede presionar el botón o pedir que se escale al asesor humano.
+
+<img width="422" height="700" alt="image" src="https://github.com/user-attachments/assets/9b96a653-cc4e-45e1-b611-ed30aa3b320c" />
+
+ Apenas se pida el escalamiento una persona de admin en la dashboard (https://alturia-dashboard.vercel.app/) puede responder las dudas del usuario si el chat no puede.
+
+<img width="1318" height="265" alt="image" src="https://github.com/user-attachments/assets/aa77f342-597d-4f2a-b272-9e458eda1215" />
+
+<img width="1322" height="924" alt="image" src="https://github.com/user-attachments/assets/4d75c7f6-7048-4771-85cb-93c3cc541e16" />
+
+4) Lo que responda el asesor debe poderse ver reflejado en el chat
+
+<img width="401" height="302" alt="image" src="https://github.com/user-attachments/assets/755452bf-47b0-4bc5-ada9-c28eb583e845" />
+
+
 ## 0. Datos generales de la entrega
 
 | Campo | Información |
