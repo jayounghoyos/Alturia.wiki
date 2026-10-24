@@ -1,5 +1,3 @@
-# Sprint 2 — AlturiaBot · MVP Versión 2
-
 <p align="center"><img src="https://skillicons.dev/icons?i=ts,nestjs,react,vite,tailwind,postgres,prisma,pnpm,vercel,githubactions&perline=10" alt="Stack tecnológico" /></p>
 
 <p align="center">
