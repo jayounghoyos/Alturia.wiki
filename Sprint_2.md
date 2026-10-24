@@ -7,44 +7,94 @@
 <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black" alt="React" />
 <img src="https://img.shields.io/badge/PostgreSQL-16%20%2B%20pgvector-4169E1?logo=postgresql&logoColor=white" alt="PostgreSQL" />
 <img src="https://img.shields.io/badge/Prisma-6-2D3748?logo=prisma&logoColor=white" alt="Prisma" />
+<img src="https://img.shields.io/badge/Neon-Postgres-00E599?logo=neon&logoColor=black" alt="Neon" />
 <img src="https://img.shields.io/badge/Render-API-46E3B7?logo=render&logoColor=black" alt="Render" />
 <img src="https://img.shields.io/badge/Vercel-Widget%20%2B%20Dashboard-000000?logo=vercel&logoColor=white" alt="Vercel" />
 <img src="https://img.shields.io/badge/GitHub%20Actions-CI-2088FF?logo=githubactions&logoColor=white" alt="GitHub Actions" />
 </p>
 
-> Documento de trabajo para la Wiki del proyecto.  
-> Este documento reúne el avance técnico del Sprint 2, el caso de negocio
-> actualizado, la estrategia de pruebas, el protocolo de usabilidad y los
-> espacios para las evidencias exigidas por la entrega.
+> Esta página reúne la entrega del Sprint 2: el avance del producto, el caso
+> de negocio actualizado (finanzas y riesgos), la estrategia de pruebas
+> automáticas, el protocolo de usabilidad y las evidencias del equipo.
 
+# Video de la demo + REUNION CON CLIENTE: https://youtu.be/T0MJV0kqQTo
 
-# Enlace al video: https://youtu.be/T0MJV0kqQTo
+## Cómo probar la aplicación
 
+> **Antes de empezar:** el API corre en el plan gratuito de Render, que se
+> suspende tras 15 minutos sin uso. Abre primero
+> [alturia-api.onrender.com](https://alturia-api.onrender.com/) y espera a ver
+> `{"status":"ok"}` (puede tardar hasta un minuto); así el chat responde de
+> inmediato.
 
-## ¿cómo es el flujo de uso de la aplicación? 
-(como nuestro equipo usa servicios gratuitos se recomienda abrir este enlace primero https://alturia-api.onrender.com/ para que los servidores gratuitos que usamos puedan cargar correctametne la app).
+| Componente | Enlace | Quién lo usa |
+| --- | --- | --- |
+| Chat (widget) insertado en una página de ejemplo | [portafolio-web-nine-lyart.vercel.app](https://portafolio-web-nine-lyart.vercel.app/) | Trabajadores, empleadores y contratistas |
+| Panel de administración | [alturia-dashboard.vercel.app](https://alturia-dashboard.vercel.app/) | Asesores de Asis Altura |
+| API | [alturia-api.onrender.com](https://alturia-api.onrender.com/) | Widget y panel |
 
-1) Si eres admin de la empresa que va a responder y darle soporte a los chats de los usuarios cuando ellos escalen a un humano entonces usas esta plataforma, utiliza el usuario `admin@asisaltura.co` y clave `12345@@54321`.* 
+### 1. Abrir el chat en cualquier página
 
-<img width="1078" height="628" alt="image" src="https://github.com/user-attachments/assets/1f549d21-99a8-49b3-aa63-c8645d1b9d2a" />
+AlturiaBot es un producto **SaaS**: el chat se agrega a cualquier sitio web con
+una sola línea, sin tocar el resto de la página. Para la demo lo insertamos en
+un portafolio personal, que hace el papel de la página de Asis Altura:
 
-2) **El proyecto es un RAGSAS** por lo que se está usando está página [[URL_DEL_FRONTEND]](https://portafolio-web-nine-lyart.vercel.app/) pero eso solo para demostrar que al ser un SAS se puede insertar el Chat en cualquier página, incluso un portafolio.
+```html
+<script src="https://alturia-widget.vercel.app/widget.js" defer></script>
+```
 
-<img width="1267" height="758" alt="image" src="https://github.com/user-attachments/assets/71a1c978-1666-474f-ba57-a29576292a26" />
+El botón del chat aparece en la esquina inferior derecha.
 
-3) En esta sección se pueden usar varios de los features de la applicación y más importante el escalar el caso a un humano en caso de que el chat no pueda responder la pregunta. Se puede presionar el botón o pedir que se escale al asesor humano.
+<img width="1267" height="758" alt="Chat insertado en una página de ejemplo" src="https://github.com/user-attachments/assets/71a1c978-1666-474f-ba57-a29576292a26" />
 
-<img width="422" height="700" alt="image" src="https://github.com/user-attachments/assets/9b96a653-cc4e-45e1-b611-ed30aa3b320c" />
+### 2. Usar las funciones del chat
 
- Apenas se pida el escalamiento una persona de admin en la dashboard (https://alturia-dashboard.vercel.app/) puede responder las dudas del usuario si el chat no puede.
+Desde el menú se puede consultar un certificado por cédula o por QR, agendar un
+curso y hacer preguntas frecuentes. Datos de prueba:
 
-<img width="1318" height="265" alt="image" src="https://github.com/user-attachments/assets/aa77f342-597d-4f2a-b272-9e458eda1215" />
+| Qué probar | Dato | Resultado esperado |
+| --- | --- | --- |
+| Consulta por cédula, todo vigente | `1036482117` | Curso y examen médico **VIGENTES** |
+| Consulta por cédula, curso vencido | `1234567890` | Curso **VENCIDO** (con opción de agendar reentrenamiento) y examen médico vigente |
+| Consulta por QR | QR que contenga el texto `demo-worker1-course` | Curso **VIGENTE** |
+| QR de un certificado vencido | QR que contenga el texto `demo-worker2-course` | Curso **VENCIDO** |
 
-<img width="1322" height="924" alt="image" src="https://github.com/user-attachments/assets/4d75c7f6-7048-4771-85cb-93c3cc541e16" />
+El QR se puede leer con la cámara, subiendo una imagen PNG/JPG o pegando una
+captura con `Ctrl + V`. Debe ser un QR **estático de texto**: los QR
+"dinámicos" de algunos generadores guardan un enlace de redirección y no el
+código del certificado.
 
-4) Lo que responda el asesor debe poderse ver reflejado en el chat
+<img width="422" height="700" alt="Funciones del chat" src="https://github.com/user-attachments/assets/9b96a653-cc4e-45e1-b611-ed30aa3b320c" />
 
-<img width="401" height="302" alt="image" src="https://github.com/user-attachments/assets/755452bf-47b0-4bc5-ada9-c28eb583e845" />
+### 3. Pedir un asesor humano
+
+Si el chat no puede resolver la pregunta, el usuario toca **"Hablar con un
+asesor"** o lo escribe (por ejemplo, *"quiero hablar con un asesor"*). Desde ese
+momento el bot deja de responder y el caso llega al panel de administración.
+
+### 4. Responder como asesor desde el panel
+
+El asesor entra a [alturia-dashboard.vercel.app](https://alturia-dashboard.vercel.app/)
+con la cuenta de administración de la demo, abre el caso en la bandeja de
+escalamientos, responde y, al terminar, lo marca como resuelto.
+
+> Las credenciales de la cuenta de demostración se entregan al docente por
+> Teams/Interactiva para no publicarlas en una wiki pública.
+
+<img width="1078" height="628" alt="Inicio de sesión del panel" src="https://github.com/user-attachments/assets/1f549d21-99a8-49b3-aa63-c8645d1b9d2a" />
+
+<img width="1318" height="265" alt="Bandeja de escalamientos" src="https://github.com/user-attachments/assets/aa77f342-597d-4f2a-b272-9e458eda1215" />
+
+<img width="1322" height="924" alt="Conversación del caso escalado" src="https://github.com/user-attachments/assets/4d75c7f6-7048-4771-85cb-93c3cc541e16" />
+
+### 5. Ver la respuesta en el chat
+
+La respuesta del asesor aparece en el chat del usuario a los pocos segundos,
+sin recargar la página.
+
+<img width="401" height="302" alt="Respuesta del asesor en el chat" src="https://github.com/user-attachments/assets/755452bf-47b0-4bc5-ada9-c28eb583e845" />
+
+---
 
 
 ## 0. Datos generales de la entrega
