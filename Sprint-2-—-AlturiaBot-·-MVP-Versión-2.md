@@ -87,7 +87,7 @@ un portafolio personal, que hace el papel de la página de Asis Altura:
 
 El botón del chat aparece en la esquina inferior derecha.
 
-<img width="353" height="216" alt="image" src="https://github.com/user-attachments/assets/9f7e5e34-7b7b-4eb3-962d-13a698212b3f" />
+<img width="1267" height="758" alt="Chat insertado en una página de ejemplo" src="https://github.com/user-attachments/assets/71a1c978-1666-474f-ba57-a29576292a26" />
 
 ### 2. Consultar certificados y usar el chat
 
@@ -449,26 +449,29 @@ reemplazar esta proyección por datos de facturación y consumo.
 
 | Código | Riesgo | Probabilidad | Impacto | Nivel | Responsable | Mitigación |
 | --- | --- | --- | --- | --- | --- | --- |
-| R1 | Asis Altura no entrega el formato real del QR o los datos reales. | Probable | Crítico | Alto | Tech Lead | Mantener token opaco demo y parser aislado; solicitar muestra anonimizada. |
-| R2 | Neon o Render entra en suspensión y genera demora en la primera consulta. | Probable | Moderado | Moderado | Tech Lead | Hacer warm-up antes de la demo y documentar cold start. |
+| R1 | Asis Altura no entrega el formato real del QR o los datos reales. | Muy probable | Crítico | Moderado | Tech Lead | Mantener token opaco demo y parser aislado; solicitar muestra anonimizada. |
+| R2 | Neon o Render entra en suspensión y genera demora en la primera consulta. | Muy probable | Moderado | Moderado | Tech Lead | Hacer warm-up antes de la demo y documentar cold start. |
 | R3 | El navegador bloquea la cámara o el usuario no concede permisos. | Posible | Moderado | Moderado | Tech Lead | Permitir pegar captura, subir imagen y consultar por cédula. |
 | R4 | La imagen está borrosa o no contiene un QR legible. | Posible | Moderado | Moderado | Tech Lead | Mostrar error claro y ofrecer alternativas. |
-| R5 | `expiresAt` y el estado histórico se contradicen. | Posible | Crítico | Alto | Tech Lead | Calcular siempre el estado en backend desde `expiresAt`. |
-| R6 | Datos demo se mezclan con datos reales en Neon. | Poco probable | Crítico | Moderado | Product Owner | Separar seed manual, migración y datos de producción; revisar antes de sembrar. |
+| R5 | `expiresAt` y el estado histórico se contradicen. | Posible | Crítico | Moderado | Tech Lead | Calcular siempre el estado en backend desde `expiresAt`. |
+| R6 | Datos demo se mezclan con datos reales en Neon. | Poco probable | Crítico | Moderado | Product Owner | El seed solo crea o actualiza registros demo con identificadores fijos y nunca borra datos; antes de cargar datos reales se desactiva el seed demo en producción. |
 | R7 | Se exponen datos personales en una respuesta pública. | Poco probable | Crítico | Moderado | Tech Lead | Devolver únicamente tipo, estado y fecha; revisar contratos. |
-| R8 | El proveedor LLM gratuito cambia o deja de estar disponible. | Probable | Moderado | Moderado | Tech Lead | Mantener proveedores intercambiables y configurar modelo por variable de entorno. |
-| R9 | La cobertura automática no cubre errores del QR. | Posible | Moderado | Moderado | Tech Lead | Agregar happy path y alternativa por cada funcionalidad. |
-| R10 | Falta evidencia de ceremonias o pruebas para la rúbrica. | Posible | Crítico | Alto | Scrum Master | Guardar actas, fotos, grabaciones y links en la carpeta de evidencias. |
+| R8 | El proveedor LLM gratuito cambia o deja de estar disponible. | Muy probable | Moderado | Moderado | Tech Lead | Mantener proveedores intercambiables y configurar modelo por variable de entorno. |
+| R9 | La cobertura automática no cubre errores del QR. | Posible | Moderado | Moderado | Tech Lead | Happy path y flujo alternativo por funcionalidad (26 pruebas e2e, [PR #33](https://github.com/jayounghoyos/Alturia/pull/33)), ejecutadas en cada Pull Request. |
+| R10 | Falta evidencia de ceremonias o pruebas para la rúbrica. | Posible | Crítico | Moderado | Scrum Master | Guardar actas, fotos, grabaciones y links en la carpeta de evidencias. |
 
 ### 4.2 Matriz de probabilidad e impacto
 
+Cada riesgo del inventario está ubicado en su celda; los niveles son los de la
+matriz del documento maestro.
+
 | Probabilidad \ Impacto | Despreciable | Marginal | Moderado | Crítico | Catastrófico |
-| --- | --- | --- | --- | --- | --- |
-| Seguro | Bajo | Moderado | Alto | Extremo | Extremo |
-| Muy probable | Mínimo | Bajo | Moderado | Alto | Extremo |
-| Posible | Mínimo | Bajo | Moderado | Moderado | Alto |
-| Poco probable | Mínimo | Bajo | Bajo | Moderado | Alto |
-| Raro | Mínimo | Mínimo | Bajo | Moderado | Alto |
+| --- | :-: | :-: | :-: | :-: | :-: |
+| **Seguro** | $\color{#7CB342}\textbf{Bajo}$ | $\color{#B8860B}\textbf{Moderado}$ | $\color{#E67E22}\textbf{Alto}$ | $\color{#D32F2F}\textbf{Extremo}$ | $\color{#D32F2F}\textbf{Extremo}$ |
+| **Muy probable** | $\color{#2E7D32}\textbf{Mínimo}$ | $\color{#7CB342}\textbf{Bajo}$ | $\color{#B8860B}\textbf{Moderado}$<br>R2 · R8 | $\color{#B8860B}\textbf{Moderado}$<br>R1 | $\color{#D32F2F}\textbf{Extremo}$ |
+| **Posible** | $\color{#2E7D32}\textbf{Mínimo}$ | $\color{#7CB342}\textbf{Bajo}$ | $\color{#B8860B}\textbf{Moderado}$<br>R3 · R4 · R9 | $\color{#B8860B}\textbf{Moderado}$<br>R5 · R10 | $\color{#E67E22}\textbf{Alto}$ |
+| **Poco probable** | $\color{#2E7D32}\textbf{Mínimo}$ | $\color{#7CB342}\textbf{Bajo}$ | $\color{#7CB342}\textbf{Bajo}$ | $\color{#B8860B}\textbf{Moderado}$<br>R6 · R7 | $\color{#E67E22}\textbf{Alto}$ |
+| **Raro** | $\color{#2E7D32}\textbf{Mínimo}$ | $\color{#2E7D32}\textbf{Mínimo}$ | $\color{#7CB342}\textbf{Bajo}$ | $\color{#B8860B}\textbf{Moderado}$ | $\color{#E67E22}\textbf{Alto}$ |
 
 ### 4.3 Matriz RACI
 
@@ -477,9 +480,9 @@ reemplazar esta proyección por datos de facturación y consumo.
 | Identificar riesgos | A | R | C | C |
 | Priorizar riesgos | A | R | C | C |
 | Decidir alcance del MVP | A | C | R | C |
-| Implementar mitigaciones técnicas | I | C | R | I |
+| Implementar mitigaciones técnicas | I | C | A/R | I |
 | Validar información real del QR | A | C | R | C |
-| Ejecutar pruebas automáticas | I | C | R | I |
+| Ejecutar pruebas automáticas | I | C | A/R | I |
 | Ejecutar pruebas de usabilidad | A | R | C | C |
 | Aprobar resultado de la demo | A | R | C | C |
 
@@ -549,13 +552,6 @@ Preguntas posteriores:
 4. ¿Qué hiciste cuando el QR no funcionó?
 5. ¿Qué información adicional esperabas ver?
 6. ¿Qué cambiarías del flujo?
-
-**Evidencias Sprint 3:**
-
-- `[POR COMPLETAR: enlace a protocolo firmado o consentimiento]`
-- `[POR COMPLETAR: grabaciones o fotografías]`
-- `[POR COMPLETAR: tabla de resultados por participante]`
-- `[POR COMPLETAR: análisis y conclusiones]`
 
 ---
 
