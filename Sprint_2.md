@@ -78,8 +78,8 @@ El asesor entra a [alturia-dashboard.vercel.app](https://alturia-dashboard.verce
 con la cuenta de administración de la demo, abre el caso en la bandeja de
 escalamientos, responde y, al terminar, lo marca como resuelto.
 
-> Las credenciales de la cuenta de demostración se entregan al docente por
-> Teams/Interactiva para no publicarlas en una wiki pública.
+> Las credenciales de la cuenta de demostración las entregamos acá por esta wiki [usuario admin@asisaltura.co y clave 12345@@54321]
+> Para efectos prácticos de facilitar la revisión del profe. Obviamente despues de la entrega se elimninan y renuevan las credenciales por buenas prácticas.
 
 <img width="1078" height="628" alt="Inicio de sesión del panel" src="https://github.com/user-attachments/assets/1f549d21-99a8-49b3-aa63-c8645d1b9d2a" />
 
