@@ -25,8 +25,8 @@
 | Cliente piloto | Asis Altura |
 | Sprint | 2 |
 | Fecha de corte | 20/10/2026 |
-| Repositorio | [jayounghoyos/Alturia](https://github.com/Sebaxdenc/Alturia) |
-| Tablero | [Kanban del proyecto](https://github.com/users/Sebaxdenc/projects/4) |
+| Repositorio | [jayounghoyos/Alturia](https://github.com/jayounghoyos/Alturia) |
+| Tablero | [Kanban del proyecto](https://github.com/users/jayounghoyos/projects/8) |
 
 ### Objetivo del Sprint
 
@@ -210,91 +210,134 @@ sin recargar la página.
 
 | Capa | Implementación |
 | --- | --- |
-| Widget | React + Vite |
-| Lector QR | `@zxing/browser` en el navegador |
-| API | NestJS |
-| Persistencia | PostgreSQL en Neon mediante Prisma |
-| Contratos | Esquemas Zod compartidos en `packages/shared` |
-| Hosting API | Render |
-| Hosting frontend | Vercel |
-| IA conversacional | Ollama en desarrollo u OpenRouter en producción |
+| Widget | React 19 + Vite, empaquetado como un solo `widget.js` embebible (Shadow DOM) |
+| Panel de administración | React 19 + Vite + Tailwind |
+| Lector QR | `@zxing/browser`, se ejecuta en el navegador |
+| API | NestJS 11 |
+| Persistencia | PostgreSQL 16 en Neon mediante Prisma |
+| Contratos | Esquemas Zod compartidos en `packages/shared` (API, widget y panel) |
+| Hosting | API en Render · widget y panel en Vercel |
+| IA conversacional (solo FAQ) | Ollama en desarrollo, OpenRouter en producción |
 
-La lectura del QR no usa IA. El navegador decodifica el contenido visual y el
-backend valida el token contra la base de datos.
+La lectura del QR **no usa IA**: el navegador decodifica la imagen y el backend
+valida el token contra la base de datos. Así funciona la consulta por QR:
 
-### 1.2 Componentes principales modificados
+```mermaid
+sequenceDiagram
+    autonumber
+    participant U as Usuario
+    participant W as Widget (navegador)
+    participant A as API NestJS
+    participant D as PostgreSQL (Neon)
+    U->>W: Cámara, imagen o captura pegada
+    W->>W: @zxing/browser decodifica el QR
+    W->>A: POST /api/certificates/qr con el texto del QR
+    A->>A: Extrae el token (texto, alturia:// o URL)
+    A->>D: Busca el certificado por publicToken
+    D-->>A: Certificado (o ninguno)
+    A->>A: Calcula VIGENTE/VENCIDO desde expiresAt
+    A-->>W: Tipo, estado y fecha (o 404)
+    W-->>U: Tarjeta del certificado o mensaje amigable
+```
 
-- [QrScannerCard.tsx](../apps/widget/src/components/QrScannerCard.tsx):
-  cámara, pegado de imágenes y carga de archivos.
-- [ChatWidget.tsx](../apps/widget/src/ChatWidget.tsx): integración del lector
-  con el flujo conversacional.
-- [api.ts](../apps/widget/src/api.ts): llamada al endpoint de consulta QR.
-- [certificates.controller.ts](../apps/api/src/certificates/certificates.controller.ts):
-  endpoint público `POST /api/certificates/qr`.
-- [certificates.service.ts](../apps/api/src/certificates/certificates.service.ts):
-  extracción del token, búsqueda y cálculo de vigencia.
-- [schema.prisma](../apps/api/prisma/schema.prisma): campo único
-  `Certificate.publicToken`.
-- [seed.ts](../apps/api/prisma/seed.ts): tokens de los certificados demo.
-- [certificate.schema.ts](../packages/shared/src/schemas/certificate.schema.ts):
-  contrato de entrada del payload QR.
+### 1.2 Cambios del Sprint 2 en el repositorio
+
+| Cambio | Dónde | Estado |
+| --- | --- | --- |
+| Lector QR (cámara, captura pegada e imagen), endpoint `POST /api/certificates/qr`, campo `publicToken` y cálculo de vigencia desde `expiresAt` | [Commit 93eb138](https://github.com/jayounghoyos/Alturia/commit/93eb13847bacf13f810e8fb90b5ad75eb31f4096) | En `main` |
+| Migraciones y seed aplicados automáticamente a Neon en cada despliegue | [PR #32](https://github.com/jayounghoyos/Alturia/pull/32) | En `main` |
+| Base de datos aislada para las pruebas e2e y 26 pruebas automáticas | [PR #33](https://github.com/jayounghoyos/Alturia/pull/33) | En revisión |
+
+Archivos principales:
+
+- [`QrScannerCard.tsx`](https://github.com/jayounghoyos/Alturia/blob/main/apps/widget/src/components/QrScannerCard.tsx): cámara, pegado de capturas y carga de imágenes.
+- [`ChatWidget.tsx`](https://github.com/jayounghoyos/Alturia/blob/main/apps/widget/src/ChatWidget.tsx): integración del lector con el flujo del chat.
+- [`api.ts`](https://github.com/jayounghoyos/Alturia/blob/main/apps/widget/src/api.ts): llamada al endpoint de consulta por QR.
+- [`certificates.controller.ts`](https://github.com/jayounghoyos/Alturia/blob/main/apps/api/src/certificates/certificates.controller.ts): endpoint público `POST /api/certificates/qr`.
+- [`certificates.service.ts`](https://github.com/jayounghoyos/Alturia/blob/main/apps/api/src/certificates/certificates.service.ts): extracción del token, búsqueda y cálculo de vigencia.
+- [`schema.prisma`](https://github.com/jayounghoyos/Alturia/blob/main/apps/api/prisma/schema.prisma) y [migración](https://github.com/jayounghoyos/Alturia/blob/main/apps/api/prisma/migrations/20261020100000_add_certificate_public_token/migration.sql): campo único `Certificate.publicToken`.
+- [`seed.ts`](https://github.com/jayounghoyos/Alturia/blob/main/apps/api/prisma/seed.ts): tokens de los certificados demo.
+- [`certificate.schema.ts`](https://github.com/jayounghoyos/Alturia/blob/main/packages/shared/src/schemas/certificate.schema.ts): contrato del payload del QR.
 
 ### 1.3 Historias de usuario y criterios de aceptación
 
-#### HU-02 — Leer y validar un certificado por QR
+> Los identificadores de las HU son los números de los issues del
+> [Kanban](https://github.com/users/jayounghoyos/projects/8). En la wiki del Sprint 1 el QR aparecía como HU-02;
+> en el tablero es la **HU-03**.
 
-**Como** trabajador, empleador o contratista,  
-**quiero** leer el QR de un certificado usando la cámara, una captura pegada o
-una imagen del computador,  
-**para** conocer si el certificado registrado está vigente.
+#### [HU-03](https://github.com/jayounghoyos/Alturia/issues/3) — Leer y validar un certificado por QR
 
-| ID | Criterio de aceptación | Estado |
-| --- | --- | --- |
-| CA-02-01 | El widget ofrece la opción de leer un código QR. | Implementado |
-| CA-02-02 | El lector solicita la cámara y detecta un QR legible. | Implementado |
-| CA-02-03 | El usuario puede pegar una captura dentro del lector. | Implementado |
-| CA-02-04 | El usuario puede subir PNG, JPG/JPEG o WebP. | Implementado |
-| CA-02-05 | Un token registrado devuelve tipo, estado y fecha de vencimiento. | Implementado |
-| CA-02-06 | Un token no registrado muestra un mensaje amigable. | Implementado |
-| CA-02-07 | Si no hay permiso de cámara, se ofrece consultar por cédula. | Implementado |
-| CA-02-08 | La cámara se detiene al cerrar o después de leer el código. | Implementado |
-| CA-02-09 | El estado se calcula con `expiresAt`, no con un valor almacenado obsoleto. | Implementado |
-| CA-02-10 | El QR no expone datos personales directamente. | Implementado en el formato demo |
+**Como** trabajador, empleador o contratista,
+**quiero** leer el QR de un certificado con la cámara, una captura pegada o
+una imagen del computador,
+**para** saber si el certificado registrado está vigente.
 
-#### HU-01 — Consulta de vigencia por cédula
+| ID | Criterio de aceptación | Estado | Verificación |
+| --- | --- | --- | --- |
+| CA-03-01 | El widget ofrece la opción de leer un código QR. | Implementado | Manual |
+| CA-03-02 | El lector pide la cámara y detecta un QR legible. | Implementado | Manual |
+| CA-03-03 | El usuario puede pegar una captura dentro del lector. | Implementado | Manual |
+| CA-03-04 | El usuario puede subir PNG, JPG/JPEG o WebP. | Implementado | Manual |
+| CA-03-05 | Un token registrado devuelve tipo, estado y fecha de vencimiento. | Implementado | Automática (e2e) |
+| CA-03-06 | Un token no registrado muestra un mensaje amigable. | Implementado | Automática (e2e) |
+| CA-03-07 | Si no hay permiso de cámara, se ofrece consultar por cédula. | Implementado | Manual |
+| CA-03-08 | La cámara se apaga al cerrar el lector o después de leer el código. | Implementado | Manual |
+| CA-03-09 | El estado se calcula con `expiresAt`, no con un valor guardado desactualizado. | Implementado | Automática (e2e) |
+| CA-03-10 | El QR no contiene datos personales: solo un token opaco. | Implementado | Automática (e2e) |
 
-La HU-01 del Sprint 1 se conserva como regresión funcional.
+#### [HU-01](https://github.com/jayounghoyos/Alturia/issues/1), [HU-02](https://github.com/jayounghoyos/Alturia/issues/2) y [HU-05](https://github.com/jayounghoyos/Alturia/issues/5) — Consulta de vigencia por cédula
 
-| ID | Criterio de aceptación | Estado |
-| --- | --- | --- |
-| CA-01-01 | Se puede consultar usando una cédula válida. | Implementado |
-| CA-01-02 | Se muestran de forma independiente curso y examen médico. | Implementado |
-| CA-01-03 | Una cédula inexistente devuelve un mensaje amigable. | Implementado |
-| CA-01-04 | La vigencia se calcula actualmente desde `expiresAt`. | Implementado en Sprint 2 |
+Se implementaron en el Sprint 1 y se vuelven a verificar en este sprint.
+
+| ID | Criterio de aceptación | Estado | Verificación |
+| --- | --- | --- | --- |
+| CA-01-01 | Se puede consultar con una cédula válida. | Implementado | Automática (e2e) |
+| CA-02-01 | Curso y examen médico se muestran por separado, cada uno con su vigencia. | Implementado | Automática (e2e) |
+| CA-05-01 | Una cédula inexistente muestra un mensaje amigable y permite reintentar. | Implementado | Automática (e2e) |
+| CA-01-02 | La vigencia se calcula desde `expiresAt`. | Implementado en el Sprint 2 | Automática (e2e) |
 
 ---
 
 ## 2. Backlog y trazabilidad
 
-> Actualizar los estados en el tablero oficial y cerrar las tarjetas del
-> Sprint 2 antes de la entrega. Esta tabla es el resumen documental.
+El backlog vive en el [Kanban del proyecto](https://github.com/users/jayounghoyos/projects/8). Cada tarjeta es un issue del
+repositorio: cuando una tarjeta pasa a *Done*, su issue se cierra
+automáticamente, así que el tablero y los issues siempre coinciden.
 
-| ID | Trabajo | Estado | Evidencia |
-| --- | --- | --- | --- |
-| S2-01 | Agregar dependencia y lector QR | Hecho | Build del widget |
-| S2-02 | Permitir cámara | Hecho | `QrScannerCard.tsx` |
-| S2-03 | Permitir pegar captura | Hecho | `QrScannerCard.tsx` |
-| S2-04 | Permitir PNG/JPG/WebP | Hecho | `QrScannerCard.tsx` |
-| S2-05 | Crear `publicToken` y migración | Hecho | Migración Prisma |
-| S2-06 | Crear endpoint `POST /api/certificates/qr` | Hecho | Build y prueba manual pendiente |
-| S2-07 | Calcular vigencia desde `expiresAt` | Hecho | Servicio de certificados |
-| S2-08 | Sembrar tokens demo | Hecho en código | Ejecutar contra Neon |
-| S2-09 | Pruebas automáticas QR | Pendiente | Agregar en este Sprint |
-| S2-10 | Protocolo de usabilidad | En documentación | Ejecutar en Sprint 3 |
-| S2-11 | Evidencias de ceremonias | Pendiente de adjuntar | Carpeta de evidencias |
+### 2.1 Estado del backlog al cierre del Sprint 2
 
-**Enlace a las tarjetas/Issues del Sprint 2:**  
-`[POR COMPLETAR: enlaces de las tarjetas cerradas y bugs encontrados]`
+| Columna | Historias | Comentario |
+| --- | --- | --- |
+| **Done** | [HU-01](https://github.com/jayounghoyos/Alturia/issues/1), [HU-02](https://github.com/jayounghoyos/Alturia/issues/2), [HU-03](https://github.com/jayounghoyos/Alturia/issues/3), [HU-05](https://github.com/jayounghoyos/Alturia/issues/5), [HU-06](https://github.com/jayounghoyos/Alturia/issues/6), [HU-07](https://github.com/jayounghoyos/Alturia/issues/7), [HU-15](https://github.com/jayounghoyos/Alturia/issues/15), [HU-17](https://github.com/jayounghoyos/Alturia/issues/17) | Implementadas, desplegadas y con sus criterios de aceptación cumplidos |
+| **In review** | [HU-18](https://github.com/jayounghoyos/Alturia/issues/18), [Bug #30](https://github.com/jayounghoyos/Alturia/issues/30) | HU-18 en revisión del equipo. El bug #30 no se pudo reproducir: la tarjeta del certificado sí muestra el tipo de vencimiento; falta confirmarlo y cerrarlo |
+| **In progress** | [HU-08](https://github.com/jayounghoyos/Alturia/issues/8), [HU-14](https://github.com/jayounghoyos/Alturia/issues/14), [HU-16](https://github.com/jayounghoyos/Alturia/issues/16) | Parciales: la confirmación de cita no muestra los datos de contacto, el FAQ solo escala por palabras clave y el panel no se actualiza en tiempo real |
+| **Ready** | [HU-19](https://github.com/jayounghoyos/Alturia/issues/19), [HU-20](https://github.com/jayounghoyos/Alturia/issues/20) | Casi completas: falta documentar los endpoints y completar los puntos de cifrado y auditoría |
+| **Backlog** | [HU-04](https://github.com/jayounghoyos/Alturia/issues/4), [HU-09](https://github.com/jayounghoyos/Alturia/issues/9), [HU-10](https://github.com/jayounghoyos/Alturia/issues/10), [HU-11](https://github.com/jayounghoyos/Alturia/issues/11), [HU-12](https://github.com/jayounghoyos/Alturia/issues/12), [HU-13](https://github.com/jayounghoyos/Alturia/issues/13) | Sin iniciar. HU-04 (PDF) está bloqueada hasta que Asis Altura entregue la plantilla del certificado |
+
+### 2.2 Tareas técnicas del Sprint 2
+
+| ID | Trabajo | HU | Estado | Evidencia |
+| --- | --- | --- | --- | --- |
+| S2-01 | Agregar la librería y el lector QR | HU-03 | Hecho | [`QrScannerCard.tsx`](https://github.com/jayounghoyos/Alturia/blob/main/apps/widget/src/components/QrScannerCard.tsx) |
+| S2-02 | Leer el QR con la cámara | HU-03 | Hecho | [Commit 93eb138](https://github.com/jayounghoyos/Alturia/commit/93eb13847bacf13f810e8fb90b5ad75eb31f4096) |
+| S2-03 | Leer el QR pegando una captura | HU-03 | Hecho | [Commit 93eb138](https://github.com/jayounghoyos/Alturia/commit/93eb13847bacf13f810e8fb90b5ad75eb31f4096) |
+| S2-04 | Leer el QR desde un PNG/JPG/WebP | HU-03 | Hecho | [Commit 93eb138](https://github.com/jayounghoyos/Alturia/commit/93eb13847bacf13f810e8fb90b5ad75eb31f4096) |
+| S2-05 | Crear `publicToken` y su migración | HU-03 | Hecho | [Migración](https://github.com/jayounghoyos/Alturia/blob/main/apps/api/prisma/migrations/20261020100000_add_certificate_public_token/migration.sql) |
+| S2-06 | Crear el endpoint `POST /api/certificates/qr` | HU-03 | Hecho | Funcionando en producción (ver [Cómo probar la aplicación](#cómo-probar-la-aplicación-demo-y-evidencias)) |
+| S2-07 | Calcular la vigencia desde `expiresAt` | HU-02, HU-03 | Hecho | [`certificates.service.ts`](https://github.com/jayounghoyos/Alturia/blob/main/apps/api/src/certificates/certificates.service.ts) |
+| S2-08 | Sembrar los tokens demo en Neon | HU-03 | Hecho | Se aplica en cada despliegue ([PR #32](https://github.com/jayounghoyos/Alturia/pull/32)) |
+| S2-09 | Aplicar migraciones y seed a Neon automáticamente | — | Hecho | [PR #32](https://github.com/jayounghoyos/Alturia/pull/32) |
+| S2-10 | Base de datos aislada y pruebas e2e (26 pruebas) | HU-01, 02, 03, 05, 06, 07, 14, 15, 16, 17 | En revisión | [PR #33](https://github.com/jayounghoyos/Alturia/pull/33) |
+| S2-11 | Protocolo de usabilidad | — | Planeado | Sección 5; se ejecuta en el Sprint 3 |
+| S2-12 | Evidencias de ceremonias | — | Hecho | Sección 7 |
+
+### 2.3 Trazabilidad HU → CA → CP → Error
+
+Cada historia del Kanban tiene sus criterios de aceptación (CA) en el issue.
+Cada criterio se verifica con un caso de prueba (CP) manual o con una prueba
+automática (sección 6). Cuando un caso falla, se abre un issue de tipo bug con
+el ID del caso en el título y se enlaza a su historia. Por ejemplo,
+[Bug #30 — CP-HU01-02](https://github.com/jayounghoyos/Alturia/issues/30) está enlazado a la HU-01.
 
 ---
 
