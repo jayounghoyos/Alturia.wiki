@@ -19,84 +19,6 @@
 
 # Video de la demo + REUNION CON CLIENTE: https://youtu.be/T0MJV0kqQTo
 
-## Cómo probar la aplicación
-
-> **Antes de empezar:** el API corre en el plan gratuito de Render, que se
-> suspende tras 15 minutos sin uso. Abre primero
-> [alturia-api.onrender.com](https://alturia-api.onrender.com/) y espera a ver
-> `{"status":"ok"}` (puede tardar hasta un minuto); así el chat responde de
-> inmediato.
-
-| Componente | Enlace | Quién lo usa |
-| --- | --- | --- |
-| Chat (widget) insertado en una página de ejemplo | [portafolio-web-nine-lyart.vercel.app](https://portafolio-web-nine-lyart.vercel.app/) | Trabajadores, empleadores y contratistas |
-| Panel de administración | [alturia-dashboard.vercel.app](https://alturia-dashboard.vercel.app/) | Asesores de Asis Altura |
-| API | [alturia-api.onrender.com](https://alturia-api.onrender.com/) | Widget y panel |
-
-### 1. Abrir el chat en cualquier página
-
-AlturiaBot es un producto **SaaS**: el chat se agrega a cualquier sitio web con
-una sola línea, sin tocar el resto de la página. Para la demo lo insertamos en
-un portafolio personal, que hace el papel de la página de Asis Altura:
-
-```html
-<script src="https://alturia-widget.vercel.app/widget.js" defer></script>
-```
-
-El botón del chat aparece en la esquina inferior derecha.
-
-<img width="1267" height="758" alt="Chat insertado en una página de ejemplo" src="https://github.com/user-attachments/assets/71a1c978-1666-474f-ba57-a29576292a26" />
-
-### 2. Usar las funciones del chat
-
-Desde el menú se puede consultar un certificado por cédula o por QR, agendar un
-curso y hacer preguntas frecuentes. Datos de prueba:
-
-| Qué probar | Dato | Resultado esperado |
-| --- | --- | --- |
-| Consulta por cédula, todo vigente | `1036482117` | Curso y examen médico **VIGENTES** |
-| Consulta por cédula, curso vencido | `1234567890` | Curso **VENCIDO** (con opción de agendar reentrenamiento) y examen médico vigente |
-| Consulta por QR | QR que contenga el texto `demo-worker1-course` | Curso **VIGENTE** |
-| QR de un certificado vencido | QR que contenga el texto `demo-worker2-course` | Curso **VENCIDO** |
-
-El QR se puede leer con la cámara, subiendo una imagen PNG/JPG o pegando una
-captura con `Ctrl + V`. Debe ser un QR **estático de texto**: los QR
-"dinámicos" de algunos generadores guardan un enlace de redirección y no el
-código del certificado.
-
-<img width="422" height="700" alt="Funciones del chat" src="https://github.com/user-attachments/assets/9b96a653-cc4e-45e1-b611-ed30aa3b320c" />
-
-### 3. Pedir un asesor humano
-
-Si el chat no puede resolver la pregunta, el usuario toca **"Hablar con un
-asesor"** o lo escribe (por ejemplo, *"quiero hablar con un asesor"*). Desde ese
-momento el bot deja de responder y el caso llega al panel de administración.
-
-### 4. Responder como asesor desde el panel
-
-El asesor entra a [alturia-dashboard.vercel.app](https://alturia-dashboard.vercel.app/)
-con la cuenta de administración de la demo, abre el caso en la bandeja de
-escalamientos, responde y, al terminar, lo marca como resuelto.
-
-> Las credenciales de la cuenta de demostración las entregamos acá por esta wiki [usuario admin@asisaltura.co y clave 12345@@54321]
-> Para efectos prácticos de facilitar la revisión del profe. Obviamente despues de la entrega se elimninan y renuevan las credenciales por buenas prácticas.
-
-<img width="1078" height="628" alt="Inicio de sesión del panel" src="https://github.com/user-attachments/assets/1f549d21-99a8-49b3-aa63-c8645d1b9d2a" />
-
-<img width="1318" height="265" alt="Bandeja de escalamientos" src="https://github.com/user-attachments/assets/aa77f342-597d-4f2a-b272-9e458eda1215" />
-
-<img width="1322" height="924" alt="Conversación del caso escalado" src="https://github.com/user-attachments/assets/4d75c7f6-7048-4771-85cb-93c3cc541e16" />
-
-### 5. Ver la respuesta en el chat
-
-La respuesta del asesor aparece en el chat del usuario a los pocos segundos,
-sin recargar la página.
-
-<img width="401" height="302" alt="Respuesta del asesor en el chat" src="https://github.com/user-attachments/assets/755452bf-47b0-4bc5-ada9-c28eb583e845" />
-
----
-
-
 ## 0. Datos generales de la entrega
 
 | Campo | Información |
@@ -141,75 +63,152 @@ backend y un cálculo confiable de vigencia a partir de `expiresAt`.
 
 ---
 
-## 1. Evidencias de despliegue y demostración
+## Cómo probar la aplicación (demo y evidencias)
 
-### Enlaces
+> **Antes de empezar:** el API corre en el plan gratuito de Render, que se
+> suspende tras 15 minutos sin uso. Abre primero
+> [alturia-api.onrender.com](https://alturia-api.onrender.com/) y espera a ver
+> `{"status":"ok"}` (puede tardar hasta un minuto); así el chat responde de
+> inmediato.
 
-| Componente | Enlace |
-| --- | --- | 
-| Widget/frontend | [URL del widget](https://portafolio-web-nine-lyart.vercel.app/) | 
-| Dashboard | [alturia-dashboard.vercel.app](https://alturia-dashboard.vercel.app/) |
-| API | [alturia-api.onrender.com](https://alturia-api.onrender.com/) |
+| Componente | Enlace | Quién lo usa |
+| --- | --- | --- |
+| Chat (widget) insertado en una página de ejemplo | [portafolio-web-nine-lyart.vercel.app](https://portafolio-web-nine-lyart.vercel.app/) | Trabajadores, empleadores y contratistas |
+| Panel de administración | [alturia-dashboard.vercel.app](https://alturia-dashboard.vercel.app/) | Asesores de Asis Altura |
+| API | [alturia-api.onrender.com](https://alturia-api.onrender.com/) | Widget y panel |
 
-### Evidencias de demostración
+### 1. Abrir el chat en cualquier página
 
-**Captura 1 — Menú principal del widget**
+AlturiaBot es un producto **SaaS**: el chat se agrega a cualquier sitio web con
+una sola línea, sin tocar el resto de la página. Para la demo lo insertamos en
+un portafolio personal, que hace el papel de la página de Asis Altura:
 
-`[POR COMPLETAR: insertar captura del widget con la opción "Leer código QR"]`
+```html
+<script src="https://alturia-widget.vercel.app/widget.js" defer></script>
+```
 
-<!--
-![Menú principal del widget](./evidencias/sprint-2/menu-qr.png)
--->
+El botón del chat aparece en la esquina inferior derecha.
 
-**Captura 2 — Escaneo exitoso desde cámara**
+<img width="1267" height="758" alt="Chat insertado en una página de ejemplo" src="https://github.com/user-attachments/assets/71a1c978-1666-474f-ba57-a29576292a26" />
 
-`[POR COMPLETAR: insertar captura de la cámara detectando un QR]`
+### 2. Consultar certificados y usar el chat
 
-<!--
-![Lectura QR desde cámara](./evidencias/sprint-2/qr-camara.png)
--->
+Desde el menú se puede consultar un certificado por cédula o por QR, agendar un
+curso y hacer preguntas frecuentes. Datos de prueba:
 
-**Captura 3 — Lectura desde captura pegada**
+| Qué probar | Dato | Resultado esperado |
+| --- | --- | --- |
+| Consulta por cédula, todo vigente | `1036482117` | Curso y examen médico **VIGENTES** |
+| Consulta por cédula, curso vencido | `1234567890` | Curso **VENCIDO** (con opción de agendar reentrenamiento) y examen médico vigente |
+| Consulta por QR | QR que contenga el texto `demo-worker1-course` | Curso **VIGENTE** |
+| QR de un certificado vencido | QR que contenga el texto `demo-worker2-course` | Curso **VENCIDO** |
+| QR no registrado | QR con cualquier otro texto | Mensaje: el código no corresponde a un certificado registrado |
 
-`[POR COMPLETAR: insertar captura posterior a Ctrl+V con resultado válido]`
+El QR se puede leer con la cámara, subiendo una imagen PNG/JPG/WebP o pegando
+una captura con `Ctrl + V`. Debe ser un QR **estático de texto**: los QR
+"dinámicos" de algunos generadores guardan un enlace de redirección y no el
+código del certificado.
 
-<!--
-![Lectura QR desde captura](./evidencias/sprint-2/qr-captura.png)
--->
+<table>
+  <tr>
+    <th>Menú principal</th>
+    <th>Funciones del chat</th>
+  </tr>
+  <tr>
+    <td><img width="330" alt="Menú principal del widget" src="https://github.com/user-attachments/assets/c2d93a9d-2ddd-4c2c-bc11-59bb50c6a67e" /></td>
+    <td><img width="330" alt="Funciones del chat" src="https://github.com/user-attachments/assets/9b96a653-cc4e-45e1-b611-ed30aa3b320c" /></td>
+  </tr>
+</table>
 
-**Captura 4 — Lectura desde PNG/JPG**
+**Evidencias del lector QR**
 
-`[POR COMPLETAR: insertar captura de la carga de imagen y resultado]`
+<table>
+  <tr>
+    <th>Desde la cámara</th>
+    <th>Pegando una captura (Ctrl + V)</th>
+    <th>Subiendo una imagen</th>
+  </tr>
+  <tr>
+    <td>[POR COMPLETAR: captura de la cámara detectando el QR]</td>
+    <td>[POR COMPLETAR: resultado después de pegar la captura]</td>
+    <td>[POR COMPLETAR: resultado después de subir el PNG/JPG]</td>
+  </tr>
+  <tr>
+    <th>Certificado vencido (<code>demo-worker2-course</code>)</th>
+    <th>QR no registrado</th>
+    <th></th>
+  </tr>
+  <tr>
+    <td>[POR COMPLETAR: tarjeta VENCIDO con el botón de reentrenamiento]</td>
+    <td>[POR COMPLETAR: mensaje de QR no registrado]</td>
+    <td></td>
+  </tr>
+</table>
 
-<!--
-![Carga de imagen QR](./evidencias/sprint-2/qr-imagen.png)
--->
+<details>
+<summary><b>Evidencia del API en producción</b> (respuestas reales del 24/10/2026)</summary>
 
-**Captura 5 — QR inválido o no registrado**
+```bash
+# QR de un certificado vencido
+$ curl -X POST https://alturia-api.onrender.com/api/certificates/qr \
+    -H 'Content-Type: application/json' -d '{"payload":"demo-worker2-course"}'
+{"certificates":[{"expirationType":"COURSE","status":"EXPIRED","expiresAt":"2026-07-17T02:59:04.012Z"}]}
 
-`[POR COMPLETAR: insertar respuesta para un token no registrado]`
+# QR no registrado
+$ curl -X POST https://alturia-api.onrender.com/api/certificates/qr \
+    -H 'Content-Type: application/json' -d '{"payload":"token-no-registrado"}'
+{"message":"No certificate found for this QR code","error":"Not Found","statusCode":404}
 
-<!--
-![QR no registrado](./evidencias/sprint-2/qr-no-encontrado.png)
--->
+# Consulta por cédula: curso vencido y examen médico vigente
+$ curl https://alturia-api.onrender.com/api/certificates/1234567890
+{"certificates":[{"expirationType":"COURSE","status":"EXPIRED","expiresAt":"2026-07-17T02:59:04.012Z"},{"expirationType":"MEDICAL_EXAM","status":"VALID","expiresAt":"2027-05-13T02:59:04.480Z"}]}
+```
 
-**Captura 6 — Certificado vencido**
+La respuesta solo contiene tipo, estado y fecha de vencimiento; nunca el nombre
+ni el teléfono del trabajador.
+</details>
 
-`[POR COMPLETAR: insertar resultado usando demo-worker2-course]`
+### 3. Pedir un asesor humano
 
-<!--
-![Certificado vencido](./evidencias/sprint-2/qr-vencido.png)
--->
+Si el chat no puede resolver la pregunta, el usuario toca **"Hablar con un
+asesor"** o lo escribe (por ejemplo, *"quiero hablar con un asesor"*). Desde ese
+momento el bot deja de responder y el caso llega al panel de administración.
 
-**Captura 7 — Endpoint en funcionamiento**
+### 4. Responder como asesor desde el panel
 
-`[POR COMPLETAR: insertar evidencia de Postman, Insomnia, curl o navegador]`
+El asesor entra a [alturia-dashboard.vercel.app](https://alturia-dashboard.vercel.app/)
+con la cuenta de administración de la demo, abre el caso en la bandeja de
+escalamientos, responde y, al terminar, lo marca como resuelto.
+
+> Las credenciales de la cuenta de demostración las entregamos acá por esta wiki [usuario admin@asisaltura.co y clave 12345@@54321]
+> Para efectos prácticos de facilitar la revisión del profe. Obviamente despues de la entrega se elimninan y renuevan las credenciales por buenas prácticas.
+
+<table>
+  <tr>
+    <th>Inicio de sesión</th>
+    <th>Bandeja de escalamientos</th>
+  </tr>
+  <tr>
+    <td><img width="480" alt="Inicio de sesión del panel" src="https://github.com/user-attachments/assets/1f549d21-99a8-49b3-aa63-c8645d1b9d2a" /></td>
+    <td><img width="480" alt="Bandeja de escalamientos" src="https://github.com/user-attachments/assets/aa77f342-597d-4f2a-b272-9e458eda1215" /></td>
+  </tr>
+</table>
+
+<img width="1322" height="924" alt="Conversación del caso escalado" src="https://github.com/user-attachments/assets/4d75c7f6-7048-4771-85cb-93c3cc541e16" />
+
+### 5. Ver la respuesta en el chat
+
+La respuesta del asesor aparece en el chat del usuario a los pocos segundos,
+sin recargar la página.
+
+<img width="401" height="302" alt="Respuesta del asesor en el chat" src="https://github.com/user-attachments/assets/755452bf-47b0-4bc5-ada9-c28eb583e845" />
 
 ---
 
-## 2. Producto software — MVP Versión 2
 
-### 2.1 Arquitectura implementada
+## 1. Producto software — MVP Versión 2
+
+### 1.1 Arquitectura implementada
 
 | Capa | Implementación |
 | --- | --- |
@@ -225,7 +224,7 @@ backend y un cálculo confiable de vigencia a partir de `expiresAt`.
 La lectura del QR no usa IA. El navegador decodifica el contenido visual y el
 backend valida el token contra la base de datos.
 
-### 2.2 Componentes principales modificados
+### 1.2 Componentes principales modificados
 
 - [QrScannerCard.tsx](../apps/widget/src/components/QrScannerCard.tsx):
   cámara, pegado de imágenes y carga de archivos.
@@ -242,7 +241,7 @@ backend valida el token contra la base de datos.
 - [certificate.schema.ts](../packages/shared/src/schemas/certificate.schema.ts):
   contrato de entrada del payload QR.
 
-### 2.3 Historias de usuario y criterios de aceptación
+### 1.3 Historias de usuario y criterios de aceptación
 
 #### HU-02 — Leer y validar un certificado por QR
 
@@ -277,7 +276,7 @@ La HU-01 del Sprint 1 se conserva como regresión funcional.
 
 ---
 
-## 3. Backlog y trazabilidad
+## 2. Backlog y trazabilidad
 
 > Actualizar los estados en el tablero oficial y cerrar las tarjetas del
 > Sprint 2 antes de la entrega. Esta tabla es el resumen documental.
@@ -301,7 +300,7 @@ La HU-01 del Sprint 1 se conserva como regresión funcional.
 
 ---
 
-## 4. Caso de negocio — Sección 4: Finanzas
+## 3. Caso de negocio — Sección 4: Finanzas
 
 > **Cifras en pesos colombianos (COP).** Esta proyección representa el caso de
 > negocio de AlturiaBot como un SaaS B2B y no constituye una factura ni una
@@ -310,7 +309,7 @@ La HU-01 del Sprint 1 se conserva como regresión funcional.
 > plan gratuito se presentan como costo de caja `$0` para el MVP, pero deben
 > revisarse antes de pasar a producción.
 
-### 4.1 Presupuesto de pre-operación
+### 3.1 Presupuesto de pre-operación
 
 | Rubro | Unidad | Costo unitario (COP) | Cantidad | Subtotal (COP) | Fuente/observación |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -322,7 +321,7 @@ La HU-01 del Sprint 1 se conserva como regresión funcional.
 | Librería `@zxing/browser` | licencia | 0 | 1 | 0 | Dependencia open source |
 | **TOTAL INVERSIÓN INICIAL** |  |  |  | **32.400.000** |  |
 
-### 4.2 Presupuesto de operación — costos fijos
+### 3.2 Presupuesto de operación — costos fijos
 
 | Rubro | Valor mensual (COP) | Observación |
 | --- | ---: | --- |
@@ -341,7 +340,7 @@ El valor variable es un promedio de referencia: la proyección mensual también
 contempla costos de activación, soporte y crecimiento que no aumentan de forma
 perfectamente lineal con el número de clientes.
 
-### 4.3 Presupuesto de operación — costos variables
+### 3.3 Presupuesto de operación — costos variables
 
 | Rubro | Valor por unidad/cliente (COP) | Observación |
 | --- | ---: | --- |
@@ -350,7 +349,7 @@ perfectamente lineal con el número de clientes.
 | Mensajería/WhatsApp | No incluido | Canal futuro; se cotiza cuando salga del alcance del MVP |
 | **TOTAL VARIABLE DE REFERENCIA** | **55.000** | Valor usado para validar la proyección; no reemplaza la factura del proveedor |
 
-### 4.4 Proyección financiera del primer año
+### 3.4 Proyección financiera del primer año
 
 La proyección usa un precio mensual promedio decreciente por cliente a medida
 que aumenta el número de clientes y se ofrecen planes B2B. El ingreso no se
@@ -369,7 +368,7 @@ La tabla completa se encuentra en la [proyección financiera del año 1](./proye
 > del documento fuente; por eso el resultado anual coincide con la proyección
 > original.
 
-### 4.5 Indicadores de viabilidad
+### 3.5 Indicadores de viabilidad
 
 | Indicador | Resultado | Interpretación |
 | --- | ---: | --- |
@@ -379,7 +378,7 @@ La tabla completa se encuentra en la [proyección financiera del año 1](./proye
 | ROI sobre la inversión inicial | 33,3% | `$10.800.000 / $32.400.000` |
 | Punto de equilibrio operativo | Mes 5 | Desde el mes 5 los ingresos mensuales superan los egresos |
 
-### 4.6 Supuestos, sensibilidad y decisión
+### 3.6 Supuestos, sensibilidad y decisión
 
 - La inversión inicial se realiza antes del lanzamiento y se deprecia o
   amortiza internamente para efectos de análisis; no se incluyen impuestos,
@@ -404,9 +403,9 @@ de una comercialización formal se deben cotizar los servicios reales y
 reemplazar esta proyección por datos de facturación y consumo.
 
 ---
-## 5. Caso de negocio — Sección 5: Riesgos
+## 4. Caso de negocio — Sección 5: Riesgos
 
-### 5.1 Inventario de riesgos
+### 4.1 Inventario de riesgos
 
 | Código | Riesgo | Probabilidad | Impacto | Nivel | Responsable | Mitigación |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -421,7 +420,7 @@ reemplazar esta proyección por datos de facturación y consumo.
 | R9 | La cobertura automática no cubre errores del QR. | Posible | Moderado | Moderado | Tech Lead | Agregar happy path y alternativa por cada funcionalidad. |
 | R10 | Falta evidencia de ceremonias o pruebas para la rúbrica. | Posible | Crítico | Alto | Scrum Master | Guardar actas, fotos, grabaciones y links en la carpeta de evidencias. |
 
-### 5.2 Matriz de probabilidad e impacto
+### 4.2 Matriz de probabilidad e impacto
 
 | Probabilidad \ Impacto | Despreciable | Marginal | Moderado | Crítico | Catastrófico |
 | --- | --- | --- | --- | --- | --- |
@@ -431,7 +430,7 @@ reemplazar esta proyección por datos de facturación y consumo.
 | Poco probable | Mínimo | Bajo | Bajo | Moderado | Alto |
 | Raro | Mínimo | Mínimo | Bajo | Moderado | Alto |
 
-### 5.3 Matriz RACI
+### 4.3 Matriz RACI
 
 | Actividad | Product Owner | Scrum Master | Tech Lead | Stakeholder Asis Altura |
 | --- | --- | --- | --- | --- |
@@ -448,20 +447,20 @@ reemplazar esta proyección por datos de facturación y consumo.
 
 ---
 
-## 6. Protocolo de pruebas de usabilidad
+## 5. Protocolo de pruebas de usabilidad
 
 > Estas pruebas se planean en Sprint 2 y se ejecutan con usuarios en Sprint 3.
 > No se deben presentar como ejecutadas hasta contar con participantes y
 > evidencias.
 
-### 6.1 Objetivo
+### 5.1 Objetivo
 
 Evaluar si un trabajador o empleador puede verificar un certificado de forma
 autónoma, usando cédula, cámara, captura pegada o imagen cargada, entendiendo
 correctamente el resultado de vigencia y sabiendo qué hacer cuando la consulta
 falla.
 
-### 6.2 Participantes
+### 5.2 Participantes
 
 | Grupo | Cantidad objetivo | Perfil |
 | --- | ---: | --- |
@@ -471,7 +470,7 @@ falla.
 
 `[POR COMPLETAR: participantes confirmados, consentimiento y fecha]`
 
-### 6.3 Tareas
+### 5.3 Tareas
 
 | ID | Tarea para el participante | Éxito esperado |
 | --- | --- | --- |
@@ -483,7 +482,7 @@ falla.
 | U-06 | Consultar un certificado vencido. | Identifica que está vencido y reconoce la acción de renovación. |
 | U-07 | Continuar sin conceder permiso de cámara. | Encuentra y usa la alternativa de cédula. |
 
-### 6.4 Hipótesis y métricas
+### 5.4 Hipótesis y métricas
 
 | Hipótesis | Métrica | Criterio objetivo |
 | --- | --- | --- |
@@ -493,7 +492,7 @@ falla.
 | H4: El flujo no genera frustración excesiva. | SUS o escala de satisfacción 1–5 | Promedio ≥ 4 |
 | H5: La consulta es suficientemente rápida. | Tiempo desde inicio hasta resultado | Medir; fijar umbral después del piloto |
 
-### 6.5 Guion y preguntas
+### 5.5 Guion y preguntas
 
 Antes de la prueba:
 
@@ -520,9 +519,9 @@ Preguntas posteriores:
 
 ---
 
-## 7. Pruebas automáticas de software
+## 6. Pruebas automáticas de software
 
-### 7.1 Estrategia
+### 6.1 Estrategia
 
 Las pruebas automáticas deben cubrir como mínimo un camino exitoso y uno
 alternativo por cada funcionalidad entregada. Las pruebas manuales y de
@@ -539,7 +538,7 @@ comprensión de la interfaz.
 | Fallback de cámara | Manual/E2E | Permiso concedido; permiso denegado | Comprueba alternativa por cédula. |
 | CI y compilación | Integración | API build; widget build; lint | Evita fusionar cambios que rompan el monorepo. |
 
-### 7.2 Casos automáticos mínimos para completar
+### 6.2 Casos automáticos mínimos para completar
 
 | ID | Caso | Tipo | Estado |
 | --- | --- | --- | --- |
@@ -553,7 +552,7 @@ comprensión de la interfaz.
 | AT-CED-01 | Conserva consulta válida por cédula. | Unit/integración | `[POR COMPLETAR: implementar]` |
 | AT-CED-02 | Conserva respuesta no encontrada por cédula. | Unit/integración | `[POR COMPLETAR: implementar]` |
 
-### 7.3 Comandos de validación
+### 6.3 Comandos de validación
 
 ```bash
 pnpm --filter api lint
@@ -565,7 +564,7 @@ pnpm --filter widget build
 pnpm --filter api exec prisma migrate deploy
 ```
 
-### 7.4 Resultados conocidos al corte
+### 6.4 Resultados conocidos al corte
 
 | Validación | Resultado |
 | --- | --- |
@@ -588,7 +587,7 @@ pnpm --filter api exec prisma migrate deploy
 
 ---
 
-## 8. Evidencias de ceremonias
+## 7. Evidencias de ceremonias
 
 <img width="1917" height="1078" alt="ceremonia 1" src="https://github.com/user-attachments/assets/ae3e5c33-405d-4384-abaa-e576cb40405d" />
 Estabamos probando la funcionalidad del proyecto, detectando falencias y posibles mejoras
@@ -598,7 +597,7 @@ Estabamos hablando con la empresa mostrandole avances
 
 ---
 
-## 9. Actualización de documentos anteriores
+## 8. Actualización de documentos anteriores
 
 Cambios relevantes respecto al Sprint 1:
 
@@ -621,7 +620,7 @@ Documentos relacionados:
 
 ---
 
-## 10. Presentación y sustentación
+## 9. Presentación y sustentación
 
 ### Presentación para el cliente
 
@@ -653,7 +652,7 @@ Estructura sugerida:
 
 ---
 
-## 11. Información pendiente solicitada al equipo
+## 10. Información pendiente solicitada al equipo
 
 Para cerrar este documento antes de entregarlo, necesito:
 
