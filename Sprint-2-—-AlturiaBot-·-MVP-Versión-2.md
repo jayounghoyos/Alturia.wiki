@@ -87,7 +87,7 @@ un portafolio personal, que hace el papel de la página de Asis Altura:
 
 El botón del chat aparece en la esquina inferior derecha.
 
-<img width="1267" height="758" alt="Chat insertado en una página de ejemplo" src="https://github.com/user-attachments/assets/71a1c978-1666-474f-ba57-a29576292a26" />
+<img width="353" height="216" alt="image" src="https://github.com/user-attachments/assets/9f7e5e34-7b7b-4eb3-962d-13a698212b3f" />
 
 ### 2. Consultar certificados y usar el chat
 
