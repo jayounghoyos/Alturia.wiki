@@ -395,7 +395,6 @@ perfectamente lineal con el número de clientes.
 La proyección usa un precio mensual promedio decreciente por cliente a medida
 que aumenta el número de clientes y se ofrecen planes B2B. El ingreso no se
 interpreta como una tarifa única obligatoria: es una meta comercial agregada.
-La tabla completa se encuentra en la [proyección financiera del año 1](./proyeccion-primer-año.html).
 
 | Periodo | Clientes B2B al cierre | Ingresos (COP) | Egresos (COP) | Resultado operativo (COP) |
 | --- | ---: | ---: | ---: | ---: |
