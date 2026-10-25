@@ -362,6 +362,33 @@ el ID del caso en el título y se enlaza a su historia. Por ejemplo,
 
 ---
 
+### 2.4 Casos de prueba diseñados y ejecutados
+
+Esta sección relaciona las historias HU-01, HU-02, HU-03 y HU-05 con sus criterios de aceptación, procedimientos, resultados esperados y evidencias disponibles. Se distingue entre verificaciones automáticas reportadas y evidencias manuales de la demostración; no se atribuyen ejecuciones nuevas.
+
+| ID | HU / CA | Procedimiento y datos | Resultado esperado | Resultado documentado | Evidencia |
+| --- | --- | --- | --- | --- | --- |
+| CP-HU01-01 | HU-01 / CA-01-01 | Consultar la cédula demo `1036482117`. | Recuperar los certificados asociados. | La wiki reporta la consulta válida cubierta por pruebas automáticas. | `AT-CED-01`, secciones 6.2 y 6.4; datos demo de «Cómo probar la aplicación». |
+| CP-HU02-01 | HU-02 / CA-02-01 | Consultar `1234567890`. | Mostrar curso vencido y examen médico vigente por separado. | Respuesta del API en producción registrada el 24/10/2026 con estados `EXPIRED` y `VALID`. | «Cómo probar la aplicación» → «Evidencia del API en producción». |
+| CP-HU05-01 | HU-05 / CA-05-01 | Consultar una cédula inexistente. | Informar que no hay certificados y permitir un nuevo intento. | La wiki reporta prueba automática de respuesta no encontrada; no aporta aquí una captura individual del reintento. | `AT-CED-02`, secciones 6.2 y 6.4. |
+| CP-HU03-01 | HU-03 / CA-03-05 | Consultar el QR `demo-worker1-course`. | Devolver certificado vigente con tipo, estado y vencimiento. | Caso automático reportado como implementado y ejecutado. | `AT-QR-01`, secciones 6.2 y 6.4. |
+| CP-HU03-02 | HU-03 / CA-03-06 | Consultar el QR `token-no-registrado`. | Indicar que el código no está registrado. | El API respondió HTTP 404 en la evidencia del 24/10/2026; la wiki también presenta captura del widget. | «Evidencia del API en producción» y «Evidencias del lector QR»; `AT-QR-02`. |
+| CP-HU03-03 | HU-03 / CA-03-02 | Abrir lector, permitir cámara y enfocar un QR legible. | Detectar el QR y consultar el certificado. | Hay capturas manuales de la función; se documenta un mensaje prematuro de lectura fallida como mejora pendiente. | «Evidencias del lector QR» → «Desde la cámara». |
+| CP-HU03-04 | HU-03 / CA-03-03 | Pegar captura de QR con `Ctrl + V`. | Leer el código y mostrar la consulta. | Hay captura manual; se señala que la imagen pegada no se visualiza en el recuadro. | «Evidencias del lector QR» → «Pegando una captura». |
+| CP-HU03-05 | HU-03 / CA-03-04 | Subir imagen con QR desde el equipo. | Leer el código contenido en el archivo. | Hay capturas manuales; se señala que la imagen cargada no se visualiza en el recuadro. | «Evidencias del lector QR» → «Subiendo una imagen». |
+| CP-HU03-06 | HU-03 / CA-03-09 | Validar fechas futuras y pasadas con estado almacenado contradictorio. | Calcular `VALID` o `EXPIRED` desde `expiresAt`. | Casos automáticos reportados como implementados y ejecutados. | `AT-QR-06` y `AT-QR-07`, secciones 6.2 y 6.4. |
+| CP-HU03-07 | HU-03 / CA-03-05 | Consultar el QR `demo-worker2-course`. | Mostrar curso vencido. | Respuesta del API en producción del 24/10/2026 con estado `EXPIRED`; captura del widget disponible. | «Evidencia del API en producción» y «Evidencias del lector QR». |
+
+**Resumen y observaciones:**
+
+- La sección 6.4 registra **5 suites y 30 pruebas E2E aprobadas**, además de validaciones de compilación, lint y formato.
+- Las evidencias manuales del lector QR corresponden a cámara, captura pegada y carga de imagen; no equivalen a una prueba formal de usabilidad con participantes.
+- Se identificaron mejoras de interfaz: retrasar el mensaje inicial de QR no leído y mostrar dentro del recuadro la imagen pegada o subida.
+- La ejecución del protocolo de usabilidad con usuarios finales está prevista para el Sprint 3.
+- La sección 6 concentra la estrategia, los identificadores de pruebas automáticas, el resultado de CI y los porcentajes de cobertura.
+
+---
+
 ## 3. Caso de negocio — Sección 4: Finanzas
 
 > **Cifras en pesos colombianos (COP).** Esta proyección representa el caso de
@@ -642,6 +669,41 @@ pnpm --filter api exec prisma migrate deploy
 
 [URL exacta de GitHub Actions](https://github.com/jayounghoyos/Alturia/actions/runs/40156128012)
 
+
+### 6.5 Análisis de resultados, cobertura y calidad del código
+
+**Resultados de las pruebas automáticas**
+
+Al corte documentado del Sprint 2, se reportan 5 suites y 30 pruebas E2E aprobadas para el API, además de 1 suite y 1 prueba aprobada mediante Jest. Estos resultados evidencian que los escenarios incluidos en dichas ejecuciones finalizaron satisfactoriamente, pero no permiten afirmar que todas las funcionalidades y caminos posibles estén cubiertos.
+
+Los casos identificados en la sección 6.2 permiten relacionar las verificaciones con las consultas por cédula, el procesamiento de tokens QR y la determinación de vigencia. La tabla enumera 7 casos de QR y 2 de cédula. Aunque la sección 6.4 reporta 9 casos mínimos de QR, no se dispone en esta documentación del desglose de los 2 casos adicionales; por tanto, queda pendiente conciliar ambos registros.
+
+**Análisis de cobertura**
+
+La cobertura unitaria registrada presenta los siguientes resultados:
+
+| Indicador | Cobertura |
+| --- | ---: |
+| Sentencias (statements) | 3,74 % |
+| Ramas (branches) | 1,61 % |
+| Funciones (functions) | 4,34 % |
+| Líneas (lines) | 3,17 % |
+
+Estos porcentajes muestran que la cobertura medida por las pruebas unitarias es baja. Las 30 pruebas E2E aprobadas constituyen evidencia adicional de funcionamiento, pero no deben interpretarse como un porcentaje equivalente de cobertura del código. Se recomienda ampliar las pruebas unitarias de la lógica de negocio, especialmente para el parser QR, los estados de vigencia y las respuestas alternativas.
+
+**Análisis estático y validaciones técnicas**
+
+Las validaciones de lint del API y del widget figuran como aprobadas, lo que indica que las ejecuciones reportadas no encontraron incumplimientos bloqueantes de las reglas configuradas. La comprobación de formato del API también fue aprobada. Estas herramientas contribuyen a mantener consistencia y detectar determinados problemas de código, aunque no sustituyen las pruebas funcionales ni garantizan la ausencia de defectos.
+
+Asimismo, los procesos de compilación del API y del widget aparecen aprobados. La sección 6.4 registra una ejecución satisfactoria del flujo de integración continua (CI), con enlace y captura de evidencia. Esto respalda que las verificaciones configuradas para esa ejecución finalizaron correctamente, sin implicar que se hayan evaluado todos los escenarios posibles.
+
+**Conclusiones y acciones de mejora**
+
+- Conservar la trazabilidad entre historias de usuario, criterios de aceptación y casos de prueba documentados en la sección 2.4.
+- Ampliar la cobertura unitaria, priorizando condiciones límite, entradas inválidas y rutas alternativas.
+- Conciliar los 7 casos de QR identificados en la sección 6.2 con los 9 casos reportados en la sección 6.4.
+- Mantener las validaciones de lint, formato, compilación y pruebas automáticas dentro del flujo de CI.
+- Complementar la automatización con las pruebas manuales y de usabilidad previstas para el Sprint 3.
 ---
 
 ## 7. Evidencias de ceremonias
