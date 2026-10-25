@@ -695,7 +695,7 @@ Cambios relevantes respecto al Sprint 1:
 | Validación antes de merge | Lint, format, build, unit tests y E2E |
 
 
-### Adicionalmente se mejoró un poco más la wiki del sprint_1 y con lo aprendido ahí ya quedó mucho más completo este sprint_02 incluso con evidecnias de estar con el cliente de los ultimos cambios y mejoras 
+### Adicionalmente se mejoró un poco más la wiki del sprint_1 y con lo aprendido ahí ya quedó mucho más completo este sprint_02 incluso con evidencias de estar con el cliente de los ultimos cambios y mejoras para el sprint_02 
 
 
 nota del sprint 1:
