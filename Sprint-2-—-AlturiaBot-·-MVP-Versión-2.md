@@ -645,7 +645,7 @@ pnpm --filter api exec prisma migrate deploy
 
 **Enlace de ejecución CI:**
 
-`[URL exacta de GitHub Actions](https://github.com/jayounghoyos/Alturia/actions/runs/40156128012)`
+[URL exacta de GitHub Actions](https://github.com/jayounghoyos/Alturia/actions/runs/40156128012)
 
 ---
 
