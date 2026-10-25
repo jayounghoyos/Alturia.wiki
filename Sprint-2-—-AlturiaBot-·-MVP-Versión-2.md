@@ -622,24 +622,30 @@ pnpm --filter api exec prisma migrate deploy
 
 ### 6.4 Resultados conocidos al corte
 
+### 6.4 Resultados conocidos al corte
+
 | Validación | Resultado |
 | --- | --- |
-| Build API | Aprobado durante la implementación del Sprint 2 |
-| Build widget | Aprobado durante la implementación del Sprint 2 |
-| Lint API | Aprobado durante la implementación del Sprint 2 |
-| Lint widget | Aprobado durante la implementación del Sprint 2 |
+| Build API | Aprobado |
+| Build widget | Aprobado |
+| Lint API | Aprobado |
+| Lint widget | Aprobado |
+| Format check API | Aprobado |
 | Jest API existente | 1 suite aprobada, 1 prueba aprobada |
-| Validación del esquema Prisma | Aprobada con `DATABASE_URL` configurada |
-| Pruebas específicas QR | Pendientes de agregar/documentar |
-| Cobertura (`test:cov`) | `[POR COMPLETAR: ejecutar y pegar porcentaje]` |
+| Pruebas E2E API | 5 suites aprobadas, 30 pruebas aprobadas |
+| Pruebas automáticas de QR | 9 casos mínimos implementados y ejecutados |
+| Pruebas automáticas de cédula | AT-CED-01 y AT-CED-02 implementados y ejecutados |
+| Validación del esquema Prisma | Aprobada |
+| Cobertura de pruebas unitarias | 3.74% statements, 1.61% branches, 4.34% functions, 3.17% lines |
+| CI del commit de entrega | Aprobado — [ver ejecución del workflow](https://github.com/jayounghoyos/Alturia/actions/runs/40156128012) |
 
 **Captura de CI:**
 
-`[POR COMPLETAR: insertar captura del workflow de GitHub Actions del commit de entrega]`
+<img width="1917" height="1078" alt="image" src="https://github.com/user-attachments/assets/9847309f-614e-4911-8f12-e886cba67e63" />
 
 **Enlace de ejecución CI:**
 
-`[POR COMPLETAR: URL exacta de GitHub Actions]`
+`[URL exacta de GitHub Actions](https://github.com/jayounghoyos/Alturia/actions/runs/40156128012)`
 
 ---
 
