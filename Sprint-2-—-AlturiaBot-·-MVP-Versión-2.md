@@ -610,6 +610,7 @@ comprensión de la interfaz.
 ### 6.3 Comandos de validación
 
 ```bash
+pnpm --filter api run test:e2e
 pnpm --filter api lint
 pnpm --filter api run format:check
 pnpm --filter api build
