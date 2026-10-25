@@ -496,26 +496,23 @@ matriz del documento maestro.
 
 ### 4.3 Matriz RACI
 
-| Actividad | Product Owner | Scrum Master | Tech Lead | Stakeholder Asis Altura |
+| Actividad de gestión de riesgos | Sebastian Andres Medina Cabezas<br>Backend developer | Juan Andrés Young Hoyos<br>Full-Stack Developer | Daniel Urbano Viana Polo<br>Tester | Diego Mesa<br>Front-end/software architect |
 | --- | --- | --- | --- | --- |
-| Identificar riesgos | A | R | C | C |
-| Priorizar riesgos | A | R | C | C |
-| Decidir alcance del MVP | A | C | R | C |
-| Implementar mitigaciones técnicas | I | C | A/R | I |
-| Validar información real del QR | A | C | R | C |
-| Ejecutar pruebas automáticas | I | C | A/R | I |
-| Ejecutar pruebas de usabilidad | A | R | C | C |
-| Aprobar resultado de la demo | A | R | C | C |
+| Identificar riesgos | C | C | R | A |
+| Priorizar riesgos | C | R | C | A |
+| Decidir alcance del MVP | C | A | I | R |
+| Implementar mitigaciones técnicas | R | R | C | A |
+| Validar información real del QR | R | A | C | C |
+| Ejecutar pruebas automáticas | C | C | A/R | C |
+| Ejecutar pruebas de usabilidad | I | A | R | C |
+| Aprobar resultado de la demo | I | A | C | R |
 
-> Reemplazar los roles por nombres reales cuando el equipo los confirme.
+**Convenciones:** R = Responsible (responsable de ejecutar), A = Accountable
+(responsable final), C = Consulted (consultado), I = Informed (informado).
 
 ---
 
 ## 5. Protocolo de pruebas de usabilidad
-
-> Estas pruebas se planean en Sprint 2 y se ejecutan con usuarios en Sprint 3.
-> No se deben presentar como ejecutadas hasta contar con participantes y
-> evidencias.
 
 ### 5.1 Objetivo
 
