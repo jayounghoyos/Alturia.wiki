@@ -597,15 +597,15 @@ comprensión de la interfaz.
 
 | ID | Caso | Tipo | Estado |
 | --- | --- | --- | --- |
-| AT-QR-01 | Devuelve un certificado válido para `demo-worker1-course`. | Unit/integración | `[POR COMPLETAR: implementar]` |
-| AT-QR-02 | Devuelve `null` para `token-no-registrado`. | Unit/integración | `[POR COMPLETAR: implementar]` |
-| AT-QR-03 | Acepta `alturia://certificate/demo-worker1-course`. | Unit | `[POR COMPLETAR: implementar]` |
-| AT-QR-04 | Acepta URL con `/certificates/` o `?token=`. | Unit | `[POR COMPLETAR: implementar]` |
-| AT-QR-05 | Rechaza payload vacío o inválido. | Unit | `[POR COMPLETAR: implementar]` |
-| AT-QR-06 | Marca como `VALID` una fecha futura aunque `status` almacenado sea `EXPIRED`. | Unit | `[POR COMPLETAR: implementar]` |
-| AT-QR-07 | Marca como `EXPIRED` una fecha pasada aunque `status` almacenado sea `VALID`. | Unit | `[POR COMPLETAR: implementar]` |
-| AT-CED-01 | Conserva consulta válida por cédula. | Unit/integración | `[POR COMPLETAR: implementar]` |
-| AT-CED-02 | Conserva respuesta no encontrada por cédula. | Unit/integración | `[POR COMPLETAR: implementar]` |
+| AT-QR-01 | Devuelve un certificado válido para `demo-worker1-course`. | Unit/integración | Implementado |
+| AT-QR-02 | Devuelve `null` para `token-no-registrado`. | Unit/integración | Implementado |
+| AT-QR-03 | Acepta `alturia://certificate/demo-worker1-course`. | Unit | Implementado |
+| AT-QR-04 | Acepta URL con `/certificates/` o `?token=`. | Unit | Implementado |
+| AT-QR-05 | Rechaza payload vacío o inválido. | Unit | Implementado  |
+| AT-QR-06 | Marca como `VALID` una fecha futura aunque `status` almacenado sea `EXPIRED`. | Unit | Implementado |
+| AT-QR-07 | Marca como `EXPIRED` una fecha pasada aunque `status` almacenado sea `VALID`. | Unit | Implementado |
+| AT-CED-01 | Conserva consulta válida por cédula. | Unit/integración | Implementado |
+| AT-CED-02 | Conserva respuesta no encontrada por cédula. | Unit/integración | Implementado |
 
 ### 6.3 Comandos de validación
 
