@@ -665,12 +665,5 @@ Cambios relevantes respecto al Sprint 1:
   contra Neon después del deployment.
 - Se mantiene explícitamente fuera de alcance la descarga de PDF.
 
-Documentos relacionados:
-
-- [Visión del producto](./vision.md)
-- [Sprint 0](./sprint_0.md)
-- [Sprint 1](./sprint_1.md)
-- [README técnico](../README.md)
-- [Guía de despliegue](../DEPLOY.md)
 
 ---
