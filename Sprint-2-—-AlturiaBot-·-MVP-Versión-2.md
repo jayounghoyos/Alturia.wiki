@@ -267,7 +267,7 @@ sequenceDiagram
 | --- | --- | --- |
 | Lector QR (cámara, captura pegada e imagen), endpoint `POST /api/certificates/qr`, campo `publicToken` y cálculo de vigencia desde `expiresAt` | [Commit 93eb138](https://github.com/jayounghoyos/Alturia/commit/93eb13847bacf13f810e8fb90b5ad75eb31f4096) | En `main` |
 | Migraciones y seed aplicados automáticamente a Neon en cada despliegue | [PR #32](https://github.com/jayounghoyos/Alturia/pull/32) | En `main` |
-| Base de datos aislada para las pruebas e2e y 26 pruebas automáticas | [PR #33](https://github.com/jayounghoyos/Alturia/pull/33) | En revisión |
+| Base de datos aislada para las pruebas e2e y 30 pruebas automáticas | [PR #33](https://github.com/jayounghoyos/Alturia/pull/33) | En `main`|
 
 Archivos principales:
 
@@ -348,7 +348,7 @@ automáticamente, así que el tablero y los issues siempre coinciden.
 | S2-07 | Calcular la vigencia desde `expiresAt` | HU-02, HU-03 | Hecho | [`certificates.service.ts`](https://github.com/jayounghoyos/Alturia/blob/main/apps/api/src/certificates/certificates.service.ts) |
 | S2-08 | Sembrar los tokens demo en Neon | HU-03 | Hecho | Se aplica en cada despliegue ([PR #32](https://github.com/jayounghoyos/Alturia/pull/32)) |
 | S2-09 | Aplicar migraciones y seed a Neon automáticamente | — | Hecho | [PR #32](https://github.com/jayounghoyos/Alturia/pull/32) |
-| S2-10 | Base de datos aislada y pruebas e2e (26 pruebas) | HU-01, 02, 03, 05, 06, 07, 14, 15, 16, 17 | En revisión | [PR #33](https://github.com/jayounghoyos/Alturia/pull/33) |
+| S2-10 | Base de datos aislada y pruebas e2e (26 pruebas) | HU-01, 02, 03, 05, 06, 07, 14, 15, 16, 17 | Hecho | [PR #33](https://github.com/jayounghoyos/Alturia/pull/33) |
 | S2-11 | Protocolo de usabilidad | — | Planeado | Sección 5; se ejecuta en el Sprint 3 |
 | S2-12 | Evidencias de ceremonias | — | Hecho | Sección 7 |
 
@@ -622,8 +622,6 @@ pnpm --filter api exec prisma migrate deploy
 
 ### 6.4 Resultados conocidos al corte
 
-### 6.4 Resultados conocidos al corte
-
 | Validación | Resultado |
 | --- | --- |
 | Build API | Aprobado |
@@ -672,5 +670,29 @@ Cambios relevantes respecto al Sprint 1:
   contra Neon después del deployment.
 - Se mantiene explícitamente fuera de alcance la descarga de PDF.
 
-
 ---
+## 9. Desarrollo de código
+
+### 9.1 Cumplimiento funcional
+
+| Criterio | Resultado |
+|---|---|
+| Historias comprometidas para el Sprint 2 | HU-03 implementada con consulta por QR |
+| Consulta por cédula | Implementada y regresionada |
+| Lectura desde cámara | Implementada |
+| Lectura desde captura pegada | Implementada |
+| Lectura desde PNG/JPG/WebP | Implementada |
+| Validación de certificados en backend | Implementada |
+| Cálculo de vigencia desde `expiresAt` | Implementada |
+| Pruebas E2E | 5 suites y 30 pruebas aprobadas |
+
+### 9.2 Gestión técnica
+
+| Práctica | Evidencia |
+|---|---|
+| Desarrollo mediante ramas | Ramas y Pull Requests en GitHub |
+| Revisión de código | Pull Requests del repositorio |
+| Integración continua | Workflow CI en GitHub Actions |
+| Migraciones de base de datos | Prisma Migrate |
+| Separación de base E2E | Configuración Testcontainers / `E2E_DATABASE_URL` |
+| Validación antes de merge | Lint, format, build, unit tests y E2E |
