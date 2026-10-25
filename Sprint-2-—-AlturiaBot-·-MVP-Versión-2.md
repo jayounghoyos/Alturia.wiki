@@ -532,8 +532,6 @@ falla.
 | Empleadores/contratistas | 3 | Personas que verificarían un trabajador |
 | Personal administrativo | 1–2 | Personas que conocen el proceso actual |
 
-`[POR COMPLETAR: participantes confirmados, consentimiento y fecha]`
-
 ### 5.3 Tareas
 
 | ID | Tarea para el participante | Éxito esperado |
