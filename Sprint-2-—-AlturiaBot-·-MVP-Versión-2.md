@@ -693,3 +693,10 @@ Cambios relevantes respecto al Sprint 1:
 | Migraciones de base de datos | Prisma Migrate |
 | Separación de base E2E | Configuración Testcontainers / `E2E_DATABASE_URL` |
 | Validación antes de merge | Lint, format, build, unit tests y E2E |
+
+
+### Adicionalmente se mejoró un poco más la wiki del sprint_1 y con lo aprendido ahí ya quedó mucho más completo este sprint_02 incluso con evidecnias de estar con el cliente de los ultimos cambios y mejoras 
+
+
+nota del sprint 1:
+<img width="1476" height="438" alt="image" src="https://github.com/user-attachments/assets/03b9c73b-e510-49fa-805d-4731f2fe0ac5" />
