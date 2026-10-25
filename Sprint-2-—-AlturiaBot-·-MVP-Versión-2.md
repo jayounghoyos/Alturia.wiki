@@ -121,30 +121,47 @@ código del certificado.
 **Evidencias del lector QR**
 
 <table>
-  <tr>
-    <th>Desde la cámara</th>
-    <th>Pegando una captura (Ctrl + V)</th>
-    <th>Subiendo una imagen</th>
-  </tr>
-  <tr>
-    <td><img width="673" height="1078" alt="image" src="https://github.com/user-attachments/assets/5afb3d69-aac5-4a27-b788-c068e8d4bc1f" />
-<img width="657" height="1078" alt="image" src="https://github.com/user-attachments/assets/33bd80d7-8e0d-452c-beca-94b64d428962" />
-El mensaje de que no se pudo leer es porque inmediatamene se abre la camara, este empieza a buscar el qr, pero me demore unos segundos en ponerlo, para una futura feature, haremos que ese mensaje no salga inmediatamente sino despúes de unos segundo de busqueda de qr</td>
-    <td>
-<img width="542" height="945" alt="image" src="https://github.com/user-attachments/assets/9ae43381-c55a-474e-988d-bbddd7e2fe6d" />
-La captura del qr no se muestra dentro del recuadro, podriamos añadir que quede pegada tambien dentro de widget.</td>
-    <td>[POR COMPLETAR: resultado después de subir el PNG/JPG]</td>
-  </tr>
-  <tr>
-    <th>Certificado vencido (<code>demo-worker2-course</code>)</th>
-    <th>QR no registrado</th>
-    <th></th>
-  </tr>
-  <tr>
-    <td>[POR COMPLETAR: tarjeta VENCIDO con el botón de reentrenamiento]</td>
-    <td>[POR COMPLETAR: mensaje de QR no registrado]</td>
-    <td></td>
-  </tr>
+  <thead>
+    <tr>
+      <th width="33%">Desde la cámara</th>
+      <th width="33%">Pegando una captura (Ctrl + V)</th>
+      <th width="33%">Subiendo una imagen</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr valign="top">
+      <td>
+        <img width="280" alt="Cámara 1" src="https://github.com/user-attachments/assets/5afb3d69-aac5-4a27-b788-c068e8d4bc1f" style="max-width: 100%; height: auto; margin-bottom: 8px;" />
+        <br />
+        <img width="280" alt="Cámara 2" src="https://github.com/user-attachments/assets/33bd80d7-8e0d-452c-beca-94b64d428962" style="max-width: 100%; height: auto; margin-bottom: 8px;" />
+        <p><small>El mensaje de que no se pudo leer es porque inmediatamente se abre la cámara, este empieza a buscar el QR, pero me demoré unos segundos en ponerlo. Para una futura feature, haremos que ese mensaje no salga inmediatamente sino después de unos segundos de búsqueda de QR.</small></p>
+      </td>
+      <td>
+        <img width="280" alt="Ctrl + V" src="https://github.com/user-attachments/assets/9ae43381-c55a-474e-988d-bbddd7e2fe6d" style="max-width: 100%; height: auto; margin-bottom: 8px;" />
+        <p><small>La captura del QR no se muestra dentro del recuadro, podríamos añadir que quede pegada también dentro del widget.</small></p>
+      </td>
+      <td>
+        <img width="280" alt="Subir imagen 1" src="https://github.com/user-attachments/assets/cd772e7f-aee5-4475-a95d-24c1f1c20625" style="max-width: 100%; height: auto; margin-bottom: 8px;" />
+        <br />
+        <img width="280" alt="Subir imagen 2" src="https://github.com/user-attachments/assets/b50673be-4543-42fd-915d-b7bb747e1aa1" style="max-width: 100%; height: auto; margin-bottom: 8px;" />
+        <p><small>Igual que en la captura anterior, sería bueno que la imagen que se sube desde el computador se muestre dentro del recuadro.</small></p>
+      </td>
+    </tr>
+    <tr>
+      <th>Certificado vencido (<code>demo-worker2-course</code>)</th>
+      <th>QR no registrado</th>
+      <th></th>
+    </tr>
+    <tr valign="top">
+      <td>
+        <img width="280" alt="Certificado vencido" src="https://github.com/user-attachments/assets/e2485950-2513-447d-88a7-b539188c8f9f" style="max-width: 100%; height: auto;" />
+      </td>
+      <td>
+        <img width="280" alt="QR no registrado" src="https://github.com/user-attachments/assets/759930b6-a9f3-4e26-bbed-b27b4e2af2ad" style="max-width: 100%; height: auto;" />
+      </td>
+      <td></td>
+    </tr>
+  </tbody>
 </table>
 
 <details>
