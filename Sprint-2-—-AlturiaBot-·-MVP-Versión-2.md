@@ -127,8 +127,12 @@ código del certificado.
     <th>Subiendo una imagen</th>
   </tr>
   <tr>
-    <td>[POR COMPLETAR: captura de la cámara detectando el QR]</td>
-    <td>[POR COMPLETAR: resultado después de pegar la captura]</td>
+    <td><img width="673" height="1078" alt="image" src="https://github.com/user-attachments/assets/5afb3d69-aac5-4a27-b788-c068e8d4bc1f" />
+<img width="657" height="1078" alt="image" src="https://github.com/user-attachments/assets/33bd80d7-8e0d-452c-beca-94b64d428962" />
+El mensaje de que no se pudo leer es porque inmediatamene se abre la camara, este empieza a buscar el qr, pero me demore unos segundos en ponerlo, para una futura feature, haremos que ese mensaje no salga inmediatamente sino despúes de unos segundo de busqueda de qr</td>
+    <td>
+<img width="542" height="945" alt="image" src="https://github.com/user-attachments/assets/9ae43381-c55a-474e-988d-bbddd7e2fe6d" />
+La captura del qr no se muestra dentro del recuadro, podriamos añadir que quede pegada tambien dentro de widget.</td>
     <td>[POR COMPLETAR: resultado después de subir el PNG/JPG]</td>
   </tr>
   <tr>
