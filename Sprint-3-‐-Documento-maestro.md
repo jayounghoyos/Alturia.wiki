@@ -528,3 +528,10 @@ typecheck, pruebas y build). [Aquí irá la captura de la CI en verde del PR #35
 | Caso de negocio | Viabilidad técnica, operativa y económica, y sus tres condiciones | 3 min |
 | Pruebas de usabilidad | Resultados por tarea, hipótesis y ajustes | 3 min |
 | Manual de usuario | Recorrido por el manual mientras se usa la aplicación | 2 min |
+
+
+# Evidencias de reuniones del equipo de desarrolladores
+
+<img width="1920" height="364" alt="image" src="https://github.com/user-attachments/assets/99b1ff30-502a-408e-a858-6e85c05d4e64" />
+
+<img width="1407" height="979" alt="image" src="https://github.com/user-attachments/assets/125f199a-d498-4263-b816-bb07c985a759" />
