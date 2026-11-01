@@ -279,8 +279,8 @@ con su configuración en el panel.
 
 ## 4. Resultados de las pruebas de usabilidad
 
-Se ejecutó el protocolo del Sprint 2 (sección 5 de esa página) sin cambiar sus tareas, hipótesis
-ni preguntas.
+Se ejecutó el [protocolo de pruebas de usabilidad del Sprint 2](https://github.com/jayounghoyos/Alturia/wiki/Sprint-2-%E2%80%94-AlturiaBot-%C2%B7-MVP-Versi%C3%B3n-2#5-protocolo-de-pruebas-de-usabilidad)
+sin cambiar sus participantes, tareas, hipótesis ni preguntas.
 
 ### 4.1 Proceso
 
@@ -293,6 +293,15 @@ ni preguntas.
 | Moderador | [lo llenaremos] |
 | Observador que registró tiempos | [lo llenaremos] |
 | Grabaciones | [lo llenaremos] |
+
+**Guion aplicado en cada sesión (protocolo, sección 5.5):**
+
+| Paso del protocolo | Se cumplió |
+| :-- | :-: |
+| Explicar que se evalúa el producto, no a la persona | [lo llenaremos] |
+| No revelar el camino esperado | [lo llenaremos] |
+| Solicitar consentimiento para la grabación | [lo llenaremos] |
+| Usar únicamente datos demo | [lo llenaremos] |
 
 ### 4.2 Participantes
 
@@ -324,11 +333,13 @@ ni preguntas.
 
 | Hipótesis | Criterio | Resultado | ¿Se cumple? |
 | --- | --- | --- | :-: |
-| H1 Encuentra la consulta QR sin ayuda | Éxito U-02 a U-04 ≥ 80 % | [lo llenaremos] | [lo llenaremos] |
-| H2 La alternativa por cédula es comprensible | Éxito U-01 y U-07 ≥ 90 % | [lo llenaremos] | [lo llenaremos] |
-| H3 El resultado de vigencia se entiende | Respuesta correcta ≥ 90 % | [lo llenaremos] | [lo llenaremos] |
-| H4 El flujo no frustra | Satisfacción promedio ≥ 4 de 5 | [lo llenaremos] | [lo llenaremos] |
-| H5 La consulta es rápida | Tiempo medido | [lo llenaremos] | [lo llenaremos] |
+| H1 El usuario encuentra la consulta QR sin ayuda | Tasa de éxito U-02, U-03 y U-04 ≥ 80 % | [lo llenaremos] | [lo llenaremos] |
+| H2 La alternativa por cédula es comprensible | Tasa de éxito U-01 y U-07 ≥ 90 % | [lo llenaremos] | [lo llenaremos] |
+| H3 El resultado de vigencia es entendible | Respuesta correcta a la pregunta posterior ≥ 90 % | [lo llenaremos] | [lo llenaremos] |
+| H4 El flujo no genera frustración excesiva | SUS o escala de satisfacción 1–5: promedio ≥ 4 | [lo llenaremos] | [lo llenaremos] |
+| H5 La consulta es suficientemente rápida | Tiempo desde inicio hasta resultado; el umbral se fija después del piloto | [lo llenaremos] | [lo llenaremos] |
+
+**Umbral de tiempo fijado tras el piloto (H5):** [lo llenaremos]
 
 ### 4.5 Satisfacción
 
