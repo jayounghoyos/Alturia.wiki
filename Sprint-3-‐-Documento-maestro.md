@@ -17,7 +17,7 @@
 | API (estado) | https://alturia-api.onrender.com/ |
 | Repositorio | https://github.com/jayounghoyos/Alturia |
 | Kanban | https://github.com/users/jayounghoyos/projects/8 |
-| Manual de usuario | [Manual de Usuario](Manual-de-Usuario) |
+| Manual de usuario | [Manual de Usuario](https://github.com/jayounghoyos/Alturia/wiki/Manual-de-Usuario-%E2%80%94-AlturiaBot) |
 
 **Cuentas de demostración del panel**
 
