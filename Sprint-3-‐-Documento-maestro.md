@@ -200,9 +200,9 @@ aplicación desplegada.
 
 | Sección | Sprint | Estado |
 | --- | --- | --- |
-| 1. Descripción del negocio | Sprint 1 | Actualizada: AlturiaBot se presenta como plataforma para varios clientes |
+| 1. Descripción del negocio | Sprint 1 | Sin cambios: desde el Sprint 1 describe AlturiaBot como SaaS para varias empresas; el Sprint 3 lo hace realidad en el producto |
 | 2. Análisis del mercado | Sprint 1 | Sin cambios |
-| 3. Producto o servicio | Sprint 1 | Actualizada: se agrega la configuración por cliente y el panel |
+| 3. Producto o servicio | Sprint 1 | Sin cambios en el texto; la configuración por cliente y el panel se describen en la sección 1 de esta página |
 | 4. Finanzas | Sprint 2 | Sin cambios en las cifras; se confirma el costo variable con la cuota agotada del modelo |
 | 5. Riesgos | Sprint 2 | Se agrega R11 (abajo) |
 | 6. Viabilidad del proyecto | Sprint 3 | Nueva (abajo) |
@@ -489,7 +489,6 @@ typecheck, pruebas y build). [Aquí irá la captura de la CI en verde del PR #35
 
 | Documento | Cambio |
 | --- | --- |
-| Caso de negocio, secciones 1 y 3 | AlturiaBot como plataforma para varios clientes (sección 3.1) |
 | Caso de negocio, sección 5 | Nuevo riesgo R11 (sección 3.1) |
 | README del repositorio | Reescrito: arquitectura, uso local, datos demo, despliegue y enlaces a la aplicación |
 | Kanban | Historias del Sprint 3 en Done, HU-21 y HU-22 creadas y cerradas, HU-23 a HU-26 en el backlog del Sprint 4 |
