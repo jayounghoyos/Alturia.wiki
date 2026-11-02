@@ -535,3 +535,9 @@ typecheck, pruebas y build). [Aquí irá la captura de la CI en verde del PR #35
 <img width="1920" height="364" alt="image" src="https://github.com/user-attachments/assets/99b1ff30-502a-408e-a858-6e85c05d4e64" />
 
 <img width="1407" height="979" alt="image" src="https://github.com/user-attachments/assets/125f199a-d498-4263-b816-bb07c985a759" />
+
+
+
+# Evidencias Noviembre 2
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/a14f8cb5-771b-43d4-b33b-69ee0d09e2d2" />
