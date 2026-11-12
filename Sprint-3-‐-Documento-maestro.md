@@ -158,37 +158,46 @@ aplicación desplegada.
 
 | ID | Historia | Caso | Tipo | Resultado |
 | --- | --- | --- | --- | --- |
-| CP-HU08-01 | HU-08 | Dada una sesión con cupos, cuando el usuario completa sus datos y acepta, debe ver la tarjeta con código de reserva | Manual | [lo llenaremos] |
+| CP-HU08-01 | HU-08 | Dada una sesión con cupos, cuando el usuario completa sus datos y acepta, debe ver la tarjeta con código de reserva | Manual | Pasa: código ALT-Y7RX4Z. La fecha ofrecida (25 de agosto) ya había pasado |
 | CP-HU08-02 | HU-08 | Dada una sesión sin cupos, cuando intenta reservar, no debe confirmarse la cita | Automatizado | Pasa |
-| CP-HU14-01 | HU-14 | Dado el menú, cuando elige Preguntas frecuentes, debe ver las preguntas rápidas del cliente | Manual | [lo llenaremos] |
+| CP-HU14-01 | HU-14 | Dado el menú, cuando elige Preguntas frecuentes, debe ver las preguntas rápidas del cliente | Manual | Falló en la sesión: la pregunta libre recibió el mensaje de respaldo. Corregido el mismo día |
 | CP-HU14-02 | HU-14 | Dado un documento en Conocimiento, cuando se pregunta por su contenido, el asistente debe recibirlo en su contexto | Automatizado | Pasa |
 | CP-HU14-03 | HU-14 | Dado que el modelo no responde, el chat debe mostrar un mensaje amable y ofrecer un asesor | Automatizado | Pasa |
-| CP-HU16-01 | HU-16 | Dado un caso escalado, cuando el asesor abre la bandeja, debe verlo con la conversación y el contacto | Manual | [lo llenaremos] |
-| CP-HU16-02 | HU-16 | Cuando el asesor responde, el visitante debe ver la respuesta en el chat | Manual | [lo llenaremos] |
+| CP-HU16-01 | HU-16 | Dado un caso escalado, cuando el asesor abre la bandeja, debe verlo con la conversación y el contacto | Manual | Pasa. El caso llegó sin datos de contacto |
+| CP-HU16-02 | HU-16 | Cuando el asesor responde, el visitante debe ver la respuesta en el chat | Manual | Pasa |
 | CP-HU16-03 | HU-16 | Cuando el asesor marca el caso como resuelto, debe salir de la bandeja | Automatizado | Pasa |
 | CP-HU19-01 | HU-19 | La consulta por cédula debe responder en menos de 2 s | Manual | Pasa (0,31 a 0,40 s en producción) |
 | CP-HU20-01 | HU-20 | La consulta no debe incluir datos médicos ni personales | Automatizado | Pasa |
 | CP-HU20-02 | HU-20 | Sin sesión, los endpoints del panel deben responder 401 | Automatizado | Pasa |
-| CP-HU21-01 | HU-21 | Cuando el cliente cambia el color en Apariencia, la vista previa debe cambiar antes de guardar | Manual | [lo llenaremos] |
-| CP-HU21-02 | HU-21 | Cuando guarda, el widget de su sitio debe mostrar el nuevo color y nombre | Manual | [lo llenaremos] |
+| CP-HU21-01 | HU-21 | Cuando el cliente cambia el color en Apariencia, la vista previa debe cambiar antes de guardar | Manual | Pasa |
+| CP-HU21-02 | HU-21 | Cuando guarda, el widget de su sitio debe mostrar el nuevo color y nombre | Manual | Pasa |
 | CP-HU21-03 | HU-21 | Un archivo que no es imagen o pesa más de 100 KB debe rechazarse como logo | Automatizado | Pasa |
 | CP-HU22-01 | HU-22 | El admin de Café Ladera no debe ver ni responder casos de Asis Altura | Automatizado | Pasa |
 | CP-HU22-02 | HU-22 | El asistente de un cliente no debe recibir el conocimiento de otro | Automatizado | Pasa |
 | CP-HU22-03 | HU-22 | Un cliente sin agendamiento no debe exponer los cursos de Asis Altura | Automatizado | Pasa |
-| CP-BUG30-01 | Bug #30 | Al consultar la cédula 1234567890, la tarjeta debe decir el tipo de vencimiento | Manual | [lo llenaremos] |
+| CP-BUG30-01 | Bug #30 | Al consultar la cédula 1234567890, la tarjeta debe decir el tipo de vencimiento | Manual | Pasa: muestra "Certificado de curso" y "Examen médico ocupacional" |
 
-[Aquí irán las capturas de la ejecución de los casos manuales]
+Evidencia de la ejecución con el cliente (11 de noviembre de 2026):
+
+| Caso | Pantallazo |
+| --- | --- |
+| CP-HU21-01 | Apariencia con el ícono y el color nuevos guardados (9:49 p. m.) |
+| CP-HU21-02 y CP-BUG30-01 | Widget del sitio con la marca nueva y la consulta por cédula (9:50 p. m.) |
+| CP-HU08-01 | Elección del curso y la fecha (9:51 p. m.) y código de reserva ALT-Y7RX4Z (9:52 p. m.) |
+| CP-HU14-01 | Conversación con la respuesta de respaldo a "que precio tiene" (9:52 p. m.) |
+| CP-HU16-01 | Bandeja de escalamientos con el caso abierto (9:52 p. m.) |
+| CP-HU16-02 | Respuesta del asesor en el panel (9:53 p. m.) y en el chat (9:53 y 9:54 p. m.) |
 
 ### 2.3 Trazabilidad
 
 | Historia | Criterios | Casos | Errores encontrados |
 | --- | --- | --- | --- |
-| HU-08 | 3 | CP-HU08-01, 02 | [lo llenaremos] |
-| HU-14 | 4 | CP-HU14-01, 02, 03 | [lo llenaremos] |
-| HU-16 | 4 | CP-HU16-01, 02, 03 | [lo llenaremos] |
+| HU-08 | 3 | CP-HU08-01, 02 | Ofrece fechas de curso que ya pasaron |
+| HU-14 | 4 | CP-HU14-01, 02, 03 | La IA no respondió en la sesión (modelo gratuito saturado); corregido |
+| HU-16 | 4 | CP-HU16-01, 02, 03 | Un mismo visitante abrió varios casos, sin datos de contacto |
 | HU-19 | 3 | CP-HU19-01 | Documentación pendiente (HU-25) |
 | HU-20 | 5 | CP-HU20-01, 02 | Disponibilidad pendiente (HU-26) |
-| HU-21 | 3 | CP-HU21-01, 02, 03 | [lo llenaremos] |
+| HU-21 | 3 | CP-HU21-01, 02, 03 | Ninguno |
 | HU-22 | 1 | CP-HU22-01, 02, 03 | Ninguno |
 | HU-01 | 2 | CP-BUG30-01 | Bug #30, cerrado |
 
@@ -279,41 +288,37 @@ con su configuración en el panel.
 
 ## 4. Resultados de las pruebas de usabilidad
 
-Se ejecutó el [protocolo de pruebas de usabilidad del Sprint 2](https://github.com/jayounghoyos/Alturia/wiki/Sprint-2-%E2%80%94-AlturiaBot-%C2%B7-MVP-Versi%C3%B3n-2#5-protocolo-de-pruebas-de-usabilidad)
-sin cambiar sus participantes, tareas, hipótesis ni preguntas.
+Se aplicó una versión reducida del [protocolo de pruebas de usabilidad del Sprint 2](https://github.com/jayounghoyos/Alturia/wiki/Sprint-2-%E2%80%94-AlturiaBot-%C2%B7-MVP-Versi%C3%B3n-2#5-protocolo-de-pruebas-de-usabilidad)
+con un participante, el dueño de Asis Altura, en la reunión del 11 de noviembre de 2026, el día
+en que el cliente pudo reunirse con el equipo. Las tareas, hipótesis y preguntas son las del
+protocolo; con un solo participante los resultados orientan, pero no son concluyentes.
 
 ### 4.1 Proceso
 
 | Dato | Valor |
 | --- | --- |
-| Fechas de las sesiones | [lo llenaremos] |
-| Lugar o medio | [lo llenaremos] |
-| Dispositivo y navegador | [lo llenaremos] |
+| Fechas de las sesiones | 11 de noviembre de 2026, de 9:45 p. m. a 10:01 p. m. |
+| Lugar o medio | Videollamada por Google Meet; el dueño de Asis Altura estuvo junto a Diego Mesa |
+| Dispositivo y navegador | Portátil con Windows y navegador de escritorio, con pantalla compartida |
 | Versión probada | Producción, sitio de ejemplo https://portafolio-web-nine-lyart.vercel.app/ |
-| Moderador | [lo llenaremos] |
-| Observador que registró tiempos | [lo llenaremos] |
-| Grabaciones | [lo llenaremos] |
+| Moderador | Diego Mesa |
+| Observador que registró tiempos | Juan Andrés Young Hoyos (tiempos aproximados por la hora de los pantallazos) |
+| Grabaciones | [Video de la reunión](https://youtu.be/5CGGdAPX8Io) |
 
 **Guion aplicado en cada sesión (protocolo, sección 5.5):**
 
 | Paso del protocolo | Se cumplió |
 | :-- | :-: |
-| Explicar que se evalúa el producto, no a la persona | [lo llenaremos] |
-| No revelar el camino esperado | [lo llenaremos] |
-| Solicitar consentimiento para la grabación | [lo llenaremos] |
-| Usar únicamente datos demo | [lo llenaremos] |
+| Explicar que se evalúa el producto, no a la persona | Sí |
+| No revelar el camino esperado | Parcial: el equipo guió la navegación en la pantalla compartida |
+| Solicitar consentimiento para la grabación | Sí |
+| Usar únicamente datos demo | Sí |
 
 ### 4.2 Participantes
 
 | ID | Grupo | Edad | Experiencia con chats | Consentimiento |
 | --- | --- | --- | --- | :-: |
-| P1 | Trabajador | [lo llenaremos] | [lo llenaremos] | [lo llenaremos] |
-| P2 | Trabajador | [lo llenaremos] | [lo llenaremos] | [lo llenaremos] |
-| P3 | Trabajador | [lo llenaremos] | [lo llenaremos] | [lo llenaremos] |
-| P4 | Empleador o contratista | [lo llenaremos] | [lo llenaremos] | [lo llenaremos] |
-| P5 | Empleador o contratista | [lo llenaremos] | [lo llenaremos] | [lo llenaremos] |
-| P6 | Empleador o contratista | [lo llenaremos] | [lo llenaremos] | [lo llenaremos] |
-| P7 | Personal administrativo | [lo llenaremos] | [lo llenaremos] | [lo llenaremos] |
+| P1 | Dueño de Asis Altura (personal administrativo y empleador) | No se registró | No se registró | Sí |
 
 ### 4.3 Resultados por tarea
 
@@ -321,32 +326,35 @@ sin cambiar sus participantes, tareas, hipótesis ni preguntas.
 
 | Tarea | Éxito (n de 7) | Tiempo promedio | Errores totales | Observación principal |
 | --- | :-: | :-: | :-: | --- |
-| U-01 Consultar por cédula | [lo llenaremos] | [lo llenaremos] | [lo llenaremos] | [lo llenaremos] |
-| U-02 Leer QR con la cámara | [lo llenaremos] | [lo llenaremos] | [lo llenaremos] | [lo llenaremos] |
-| U-03 Pegar captura del QR | [lo llenaremos] | [lo llenaremos] | [lo llenaremos] | [lo llenaremos] |
-| U-04 Subir imagen del QR | [lo llenaremos] | [lo llenaremos] | [lo llenaremos] | [lo llenaremos] |
-| U-05 QR no registrado | [lo llenaremos] | [lo llenaremos] | [lo llenaremos] | [lo llenaremos] |
-| U-06 Certificado vencido | [lo llenaremos] | [lo llenaremos] | [lo llenaremos] | [lo llenaremos] |
-| U-07 Sin permiso de cámara | [lo llenaremos] | [lo llenaremos] | [lo llenaremos] | [lo llenaremos] |
+| U-01 Consultar por cédula | 1 de 1 | ≈ 1 min | 0 | Leyó las dos vigencias: curso vencido y examen médico vigente |
+| U-02 Leer QR con la cámara | 0 de 1 | — | 2 | La cámara no leyó el código ("No pudimos leer el código QR de la cámara") |
+| U-03 Pegar captura del QR | No se aplicó | — | — | — |
+| U-04 Subir imagen del QR | 1 de 1 | ≈ 1 min | 0 | Tras fallar la cámara, usó Subir imagen y obtuvo el resultado |
+| U-05 QR no registrado | No se aplicó | — | — | — |
+| U-06 Certificado vencido | 1 de 1 | ≈ 1 min | 0 | Identificó el vencimiento y usó Agendar reentrenamiento |
+| U-07 Sin permiso de cámara | No se aplicó | — | — | — |
+
+Además del protocolo, en la sesión se probó agendar un curso, pedir un asesor y recibir su
+respuesta en el chat, y cambiar el ícono y el color del asistente desde Apariencia.
 
 ### 4.4 Hipótesis
 
 | Hipótesis | Criterio | Resultado | ¿Se cumple? |
 | --- | --- | --- | :-: |
-| H1 El usuario encuentra la consulta QR sin ayuda | Tasa de éxito U-02, U-03 y U-04 ≥ 80 % | [lo llenaremos] | [lo llenaremos] |
-| H2 La alternativa por cédula es comprensible | Tasa de éxito U-01 y U-07 ≥ 90 % | [lo llenaremos] | [lo llenaremos] |
-| H3 El resultado de vigencia es entendible | Respuesta correcta a la pregunta posterior ≥ 90 % | [lo llenaremos] | [lo llenaremos] |
-| H4 El flujo no genera frustración excesiva | SUS o escala de satisfacción 1–5: promedio ≥ 4 | [lo llenaremos] | [lo llenaremos] |
-| H5 La consulta es suficientemente rápida | Tiempo desde inicio hasta resultado; el umbral se fija después del piloto | [lo llenaremos] | [lo llenaremos] |
+| H1 El usuario encuentra la consulta QR sin ayuda | Tasa de éxito U-02, U-03 y U-04 ≥ 80 % | 1 de 2 métodos probados (50 %): la cámara falló, subir imagen funcionó | No |
+| H2 La alternativa por cédula es comprensible | Tasa de éxito U-01 y U-07 ≥ 90 % | U-01: 1 de 1; U-07 no se aplicó | Parcial |
+| H3 El resultado de vigencia es entendible | Respuesta correcta a la pregunta posterior ≥ 90 % | Interpretó bien vigente y vencido en las dos consultas | Sí |
+| H4 El flujo no genera frustración excesiva | SUS o escala de satisfacción 1–5: promedio ≥ 4 | 4 | Sí |
+| H5 La consulta es suficientemente rápida | Tiempo desde inicio hasta resultado; el umbral se fija después del piloto | Cerca de 1 minuto por consulta | Sí |
 
-**Umbral de tiempo fijado tras el piloto (H5):** [lo llenaremos]
+**Umbral de tiempo fijado tras el piloto (H5):** 60 segundos por consulta, a confirmar con más participantes.
 
 ### 4.5 Satisfacción
 
 | Participante | Satisfacción (1 a 5) | Comentario |
 | --- | :-: | --- |
-| P1 a P7 | [lo llenaremos] | [lo llenaremos] |
-| **Promedio** | [lo llenaremos] | |
+| P1 (dueño de Asis Altura) | 4 | — |
+| **Promedio** | 4 | |
 
 ### 4.6 Respuestas de la entrevista posterior
 
@@ -361,12 +369,18 @@ sin cambiar sus participantes, tareas, hipótesis ni preguntas.
 
 ### 4.7 Análisis y ajustes
 
-**Conclusión de las pruebas:** [lo llenaremos]
+**Conclusión de las pruebas:** el dueño de Asis Altura completó sin ayuda la consulta por cédula,
+la consulta por QR subiendo una imagen y el agendamiento, y entendió el estado de cada vigencia.
+Se trabó con la cámara, que no leyó el QR, y la IA no respondió la pregunta libre durante la
+sesión. Con un solo participante, H3, H4 y H5 se cumplen, H1 no y H2 queda parcial.
 
 | Hallazgo | Severidad | Decisión |
 | --- | --- | --- |
-| [lo llenaremos] | [lo llenaremos] | Aplicado antes de la entrega: [lo llenaremos] |
-| [lo llenaremos] | [lo llenaremos] | Historia para el Sprint 4: [lo llenaremos] |
+| La IA no respondió las preguntas libres (modelo gratuito saturado) | Alta | Aplicado antes de la entrega: modelo nuevo y clave propia del proveedor; responde desde el 11 de noviembre |
+| Se ofrecen fechas de curso que ya pasaron (25 de agosto) | Alta | Historia para el Sprint 4: mostrar solo fechas futuras y cargar el calendario real |
+| La cámara no leyó el QR; subir la imagen sí funcionó | Media | Historia para el Sprint 4: guía visual de encuadre en el lector |
+| Los cursos del demo no coinciden con los reales (reentrenamiento, trabajador autorizado y coordinador) | Media | Historia para el Sprint 4: cargar el catálogo real de Asis Altura |
+| Un mismo visitante abrió 4 casos, sin datos de contacto | Media | Historia para el Sprint 4: un caso por visitante (junto a HU-24) y pedir nombre y teléfono al escalar |
 
 Regla usada: los ajustes simples se aplicaron antes de la entrega; los complejos quedan como
 historias de un hipotético Sprint 4, junto con estas que ya se identificaron en el desarrollo:
@@ -489,10 +503,10 @@ typecheck, pruebas y build). [Aquí irá la captura de la CI en verde del PR #35
 
 | Ceremonia | Fecha | Asistentes | Evidencia |
 | --- | --- | --- | --- |
-| Sprint planning | [lo llenaremos] | [lo llenaremos] | [lo llenaremos] |
-| Daily o seguimiento | [lo llenaremos] | [lo llenaremos] | [lo llenaremos] |
-| Sprint review con el cliente | [lo llenaremos] | [lo llenaremos] | [lo llenaremos] |
-| Retrospectiva | [lo llenaremos] | [lo llenaremos] | [lo llenaremos] |
+| Sprint review con el cliente y pruebas de usabilidad | 11 de noviembre de 2026 | Dueño de Asis Altura, Diego Mesa y Juan Andrés Young Hoyos | [Video de la reunión](https://youtu.be/5CGGdAPX8Io) |
+
+Fue el día en que el cliente pudo reunirse con el equipo; en la misma sesión se hicieron la
+review del sprint y las pruebas de usabilidad.
 
 ---
 
