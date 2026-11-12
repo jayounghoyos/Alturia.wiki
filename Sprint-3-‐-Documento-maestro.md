@@ -360,12 +360,12 @@ respuesta en el chat, y cambiar el ícono y el color del asistente desde Aparien
 
 | Pregunta | Respuestas más repetidas |
 | --- | --- |
-| ¿Qué esperabas que ocurriera al seleccionar esta opción? | [lo llenaremos] |
-| ¿Qué método de consulta te pareció más fácil? | [lo llenaremos] |
-| ¿Entendiste si el certificado estaba vigente o vencido? | [lo llenaremos] |
-| ¿Qué hiciste cuando el QR no funcionó? | [lo llenaremos] |
-| ¿Qué información adicional esperabas ver? | [lo llenaremos] |
-| ¿Qué cambiarías del flujo? | [lo llenaremos] |
+| ¿Qué esperabas que ocurriera al seleccionar esta opción? | "Que funcionara correctamente" |
+| ¿Qué método de consulta te pareció más fácil? | "Las preguntas frecuentes" |
+| ¿Entendiste si el certificado estaba vigente o vencido? | "Si, con el verde y rojo  y al ser un resultado muy visible en el chat" |
+| ¿Qué hiciste cuando el QR no funcionó? | "probar los otros medios que hay para subirlo" |
+| ¿Qué información adicional esperabas ver? | **El cliente nos comentó que esperaba ver una notificacion de mensaje para no tener que estar pendiente de la dashboard todo el tiempo** |
+| ¿Qué cambiarías del flujo? | "Que lleguen notificaciones al telefono y de ser posible una app o algo ya que muchas personas no son tant tecnicas y les es dificil estar pendientes del chat" |
 
 ### 4.7 Análisis y ajustes
 
