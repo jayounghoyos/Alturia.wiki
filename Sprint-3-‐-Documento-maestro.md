@@ -149,7 +149,7 @@ del administrador que inició sesión. Toda consulta a la base de datos queda fi
 | Terminadas | HU-01, HU-02, HU-03, HU-05, HU-06, HU-07, HU-08, HU-14, HU-15, HU-16, HU-17, HU-18, HU-19, HU-20, HU-21, HU-22 y el bug #30 |
 | Backlog del Sprint 4 | HU-04, HU-09, HU-10, HU-11, HU-12, HU-13, HU-23, HU-24, HU-25 y HU-26 |
 
-[Aquí irá la captura del Kanban con el Sprint 3 cerrado]
+<img width="1919" height="889" alt="image" src="https://github.com/user-attachments/assets/e7ea79c5-296f-4292-b343-819bcf2822c3" />
 
 ### 2.2 Casos de prueba diseñados y ejecutados
 
@@ -496,6 +496,16 @@ archivos de módulos, que solo conectan dependencias):
 La CI corre en cada PR: un trabajo de formato y paquete compartido, uno del API (lint,
 typecheck, build, migraciones, unitarias y e2e contra PostgreSQL) y uno por cada frontend (lint,
 typecheck, pruebas y build). [Aquí irá la captura de la CI en verde del PR #35]
+
+## CI 
+<img width="1919" height="801" alt="image" src="https://github.com/user-attachments/assets/1e3f935f-4680-43af-96f2-8a0b46408cf1" />
+
+## CD 
+
+(este es el CD de la API pero todos los demás tienen una estructura similar de apenas cambie con el commit a main se despliegue correctamente en produccion"
+
+<img width="1919" height="780" alt="image" src="https://github.com/user-attachments/assets/289100dd-103a-4a85-924d-7d758bfdce34" />
+
 
 ---
 
