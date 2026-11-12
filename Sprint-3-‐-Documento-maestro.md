@@ -151,7 +151,7 @@ del administrador que inició sesión. Toda consulta a la base de datos queda fi
 
 Kanban al cierre del sprint:
 
-<img width="1919" height="889" alt="image" src="https://github.com/user-attachments/assets/e7ea79c5-296f-4292-b343-819bcf2822c3" />
+<img width="1919" alt="image" src="https://github.com/user-attachments/assets/e7ea79c5-296f-4292-b343-819bcf2822c3" />
 
 ### 2.2 Casos de prueba diseñados y ejecutados
 
@@ -183,27 +183,27 @@ Evidencia de la ejecución con el cliente (11 de noviembre de 2026):
 
 **CP-HU21-01 · Cambio de ícono y color en Apariencia**
 
-<img width="1600" height="856" alt="image" src="https://github.com/user-attachments/assets/9f8388f3-caa5-4187-8943-3f534f97e958" />
+<img width="1600" alt="image" src="https://github.com/user-attachments/assets/9f8388f3-caa5-4187-8943-3f534f97e958" />
 
 **CP-HU21-02 y CP-BUG30-01 · Widget con la marca nueva y consulta por cédula**
 
-<img width="1600" height="762" alt="image" src="https://github.com/user-attachments/assets/d388122e-4621-4453-8806-107c7b384deb" />
+<img width="1600" alt="image" src="https://github.com/user-attachments/assets/d388122e-4621-4453-8806-107c7b384deb" />
 
 **CP-HU08-01 · Agendamiento con código de reserva**
 
-<img width="996" height="788" alt="image" src="https://github.com/user-attachments/assets/6139fdf9-7abd-429d-b3fd-c5671b547727" />
-<img width="969" height="774" alt="image" src="https://github.com/user-attachments/assets/92e0b54e-0d8e-4ce8-8671-6c2d3c9d8e00" />
-<img width="960" height="733" alt="image" src="https://github.com/user-attachments/assets/0d9ca0b9-3400-47ce-bb35-3c840fd911a8" />
+<img width="996" alt="image" src="https://github.com/user-attachments/assets/6139fdf9-7abd-429d-b3fd-c5671b547727" />
+<img width="969" alt="image" src="https://github.com/user-attachments/assets/92e0b54e-0d8e-4ce8-8671-6c2d3c9d8e00" />
+<img width="960" alt="image" src="https://github.com/user-attachments/assets/0d9ca0b9-3400-47ce-bb35-3c840fd911a8" />
 
 **CP-HU16-01 y CP-HU14-01 · Bandeja de escalamientos y respuesta de respaldo de la IA**
 
-<img width="1600" height="767" alt="image" src="https://github.com/user-attachments/assets/bdc18049-5d2f-4e1f-82f4-03d644c0c90c" />
+<img width="1600" alt="image" src="https://github.com/user-attachments/assets/bdc18049-5d2f-4e1f-82f4-03d644c0c90c" />
 
 **CP-HU16-02 · Respuesta del asesor en el panel y en el chat**
 
-<img width="1028" height="755" alt="image" src="https://github.com/user-attachments/assets/a9cf8a14-6620-403a-9391-5544d70afb5f" />
-<img width="1176" height="829" alt="image" src="https://github.com/user-attachments/assets/665c0fde-159a-4eb3-a3b7-808785334e22" />
-<img width="970" height="850" alt="image" src="https://github.com/user-attachments/assets/fec85216-2fb9-4d44-9028-40779ba31211" />
+<img width="1028" alt="image" src="https://github.com/user-attachments/assets/a9cf8a14-6620-403a-9391-5544d70afb5f" />
+<img width="1176" alt="image" src="https://github.com/user-attachments/assets/665c0fde-159a-4eb3-a3b7-808785334e22" />
+<img width="970" alt="image" src="https://github.com/user-attachments/assets/fec85216-2fb9-4d44-9028-40779ba31211" />
 
 ### 2.3 Trazabilidad
 
@@ -517,14 +517,14 @@ typecheck, pruebas y build).
 
 #### CI: GitHub Actions en verde
 
-<img width="1919" height="801" alt="image" src="https://github.com/user-attachments/assets/1e3f935f-4680-43af-96f2-8a0b46408cf1" />
+<img width="1919" alt="image" src="https://github.com/user-attachments/assets/1e3f935f-4680-43af-96f2-8a0b46408cf1" />
 
 #### CD: despliegue automático en Render
 
 Captura del despliegue del API; el panel y el widget siguen el mismo flujo en Vercel: al entrar
 un cambio a main se publican solos en producción.
 
-<img width="1919" height="780" alt="image" src="https://github.com/user-attachments/assets/289100dd-103a-4a85-924d-7d758bfdce34" />
+<img width="1919" alt="image" src="https://github.com/user-attachments/assets/289100dd-103a-4a85-924d-7d758bfdce34" />
 
 ---
 
@@ -539,13 +539,13 @@ review del sprint y las pruebas de usabilidad.
 
 ### Reuniones del equipo de desarrollo
 
-<img width="1920" height="364" alt="image" src="https://github.com/user-attachments/assets/99b1ff30-502a-408e-a858-6e85c05d4e64" />
+<img width="1920" alt="image" src="https://github.com/user-attachments/assets/99b1ff30-502a-408e-a858-6e85c05d4e64" />
 
-<img width="1407" height="979" alt="image" src="https://github.com/user-attachments/assets/125f199a-d498-4263-b816-bb07c985a759" />
+<img width="1407" alt="image" src="https://github.com/user-attachments/assets/125f199a-d498-4263-b816-bb07c985a759" />
 
 ### Reunión del 2 de noviembre
 
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/a14f8cb5-771b-43d4-b33b-69ee0d09e2d2" />
+<img width="1920" alt="image" src="https://github.com/user-attachments/assets/a14f8cb5-771b-43d4-b33b-69ee0d09e2d2" />
 
 ---
 
