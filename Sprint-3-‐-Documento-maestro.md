@@ -5,7 +5,7 @@
 > ser una plataforma: cada cliente tiene su propio asistente, con su marca, su conocimiento y
 > su equipo, y lo configura él mismo desde un panel con vista previa en vivo.
 
-# Video de la demo + reunión con el cliente: [lo llenaremos]
+# Video de la demo + reunión con el cliente: [[Link del video (click acá)](https://youtu.be/5CGGdAPX8Io)]
 
 ## 0. Datos generales de la entrega
 
