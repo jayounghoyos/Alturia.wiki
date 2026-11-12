@@ -371,7 +371,7 @@ respuesta en el chat, y cambiar el ícono y el color del asistente desde Aparien
 | Participante | Satisfacción (1 a 5) | Comentario |
 | --- | :-: | --- |
 | P1 (dueño de Asis Altura) | 4 | — |
-| **Promedio** | 4 | |
+| **Promedio** | 5 | |
 
 ### 4.6 Respuestas de la entrevista posterior
 
