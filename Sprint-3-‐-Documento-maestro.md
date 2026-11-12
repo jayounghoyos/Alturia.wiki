@@ -190,14 +190,24 @@ Evidencia de la ejecución con el cliente (11 de noviembre de 2026):
 **CP-HU08-01 · Agendamiento con código de reserva**
 
 <!-- Pegar aquí: WhatsApp Image 2026-11-11 at 9.51.02 PM, 9.51.15 PM y 9.52.11 PM -->
+<img width="996" height="788" alt="image" src="https://github.com/user-attachments/assets/6139fdf9-7abd-429d-b3fd-c5671b547727" />
+<img width="969" height="774" alt="image" src="https://github.com/user-attachments/assets/92e0b54e-0d8e-4ce8-8671-6c2d3c9d8e00" />
+<img width="960" height="733" alt="image" src="https://github.com/user-attachments/assets/0d9ca0b9-3400-47ce-bb35-3c840fd911a8" />
 
 **CP-HU16-01 y CP-HU14-01 · Bandeja de escalamientos y respuesta de respaldo de la IA**
 
 <!-- Pegar aquí: WhatsApp Image 2026-11-11 at 9.52.56 PM -->
 
+<img width="1600" height="767" alt="image" src="https://github.com/user-attachments/assets/bdc18049-5d2f-4e1f-82f4-03d644c0c90c" />
+
 **CP-HU16-02 · Respuesta del asesor en el panel y en el chat**
 
 <!-- Pegar aquí: WhatsApp Image 2026-11-11 at 9.53.25 PM, 9.53.33 PM y 9.54.43 PM -->
+
+<img width="1028" height="755" alt="image" src="https://github.com/user-attachments/assets/a9cf8a14-6620-403a-9391-5544d70afb5f" />
+<img width="1176" height="829" alt="image" src="https://github.com/user-attachments/assets/665c0fde-159a-4eb3-a3b7-808785334e22" />
+<img width="970" height="850" alt="image" src="https://github.com/user-attachments/assets/fec85216-2fb9-4d44-9028-40779ba31211" />
+
 
 ### 2.3 Trazabilidad
 
